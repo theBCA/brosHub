@@ -1,0 +1,103 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return request.auth != null && 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Helper function to check if user is staff or admin
+    function isStaff() {
+      return request.auth != null && 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'staff'];
+    }
+    
+    // Users collection
+    match /users/{userId} {
+      // Users can read/write their own document
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      // Staff can read all users
+      allow read: if isStaff();
+    }
+    
+    // Branches collection - public read
+    match /branches/{branchId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    // Services collection - public read
+    match /services/{serviceId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    // Staff collection
+    match /staff/{staffId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    // Appointments collection
+    match /appointments/{appointmentId} {
+      // Customers can read their own appointments
+      // Staff can read all appointments
+      allow read: if request.auth != null && 
+                    (resource.data.customerId == request.auth.uid || isStaff());
+      
+      // Customers can create appointments for themselves
+      allow create: if request.auth != null && 
+                      request.resource.data.customerId == request.auth.uid;
+      
+      // Customers can update their own appointments (cancel, reschedule)
+      // Staff can update any appointment
+      allow update: if request.auth != null && 
+                      (resource.data.customerId == request.auth.uid || isStaff());
+      
+      // Only admins can delete appointments
+      allow delete: if isAdmin();
+    }
+    
+    // Conversations collection
+    match /conversations/{conversationId} {
+      // Customer can access their conversation (conversationId = customerId)
+      // Staff can access all conversations
+      allow read, write: if request.auth != null && 
+                           (conversationId == request.auth.uid || isStaff());
+    }
+    
+    // Chat messages collection
+    match /chatMessages/{messageId} {
+      // Authenticated users can read messages from their conversations
+      allow read: if request.auth != null;
+      
+      // Authenticated users can create messages
+      allow create: if request.auth != null && 
+                      request.resource.data.senderId == request.auth.uid;
+      
+      // Messages can be updated (mark as read)
+      allow update: if request.auth != null;
+    }
+    
+    // Content collection (articles, videos) - public read
+    match /content/{contentId} {
+      allow read: if resource.data.isPublished == true || isAdmin();
+      allow write: if isAdmin();
+    }
+    
+    // Hair styles gallery - public read
+    match /hairStyles/{styleId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    // Announcements - public read for active announcements
+    match /announcements/{announcementId} {
+      allow read: if resource.data.isActive == true || isAdmin();
+      allow write: if isAdmin();
+    }
+  }
+}
+

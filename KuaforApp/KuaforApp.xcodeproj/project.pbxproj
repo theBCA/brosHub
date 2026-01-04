@@ -1,0 +1,939 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		DA60ED002EF5CA3E00DBB5D9 /* FirebaseAI in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECE92EF5A31200DBB5D9 /* FirebaseAI */; };
+		DA60ED012EF5CA3E00DBB5D9 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECEA2EF5A31200DBB5D9 /* FirebaseAnalytics */; };
+		DA60ED022EF5CA3E00DBB5D9 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECEB2EF5A31200DBB5D9 /* FirebaseAuth */; };
+		DA60ED032EF5CA3E00DBB5D9 /* FirebaseAuthCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECEC2EF5A31200DBB5D9 /* FirebaseAuthCombine-Community */; };
+		DA60ED042EF5CA3E00DBB5D9 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECED2EF5A31200DBB5D9 /* FirebaseCore */; };
+		DA60ED052EF5CA3E00DBB5D9 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECEE2EF5A31200DBB5D9 /* FirebaseCrashlytics */; };
+		DA60ED062EF5CA3E00DBB5D9 /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECEF2EF5A31200DBB5D9 /* FirebaseDatabase */; };
+		DA60ED072EF5CA3E00DBB5D9 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECF02EF5A31200DBB5D9 /* FirebaseFirestore */; };
+		DA60ED082EF5CA3E00DBB5D9 /* FirebaseInAppMessaging-Beta in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECF12EF5A31200DBB5D9 /* FirebaseInAppMessaging-Beta */; };
+		DA60ED092EF5CA3E00DBB5D9 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECF22EF5A31200DBB5D9 /* FirebaseMessaging */; };
+		DA60ED0A2EF5CA3E00DBB5D9 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECF32EF5A31200DBB5D9 /* FirebaseStorage */; };
+		F1000001 /* KuaforApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000001 /* KuaforApp.swift */; };
+		F1000002 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000002 /* AppDelegate.swift */; };
+		F1000003 /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000003 /* User.swift */; };
+		F1000004 /* Branch.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000004 /* Branch.swift */; };
+		F1000005 /* Service.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000005 /* Service.swift */; };
+		F1000006 /* Appointment.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000006 /* Appointment.swift */; };
+		F1000007 /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000007 /* ChatMessage.swift */; };
+		F1000008 /* Content.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000008 /* Content.swift */; };
+		F1000009 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000009 /* AuthService.swift */; };
+		F1000010 /* FirestoreService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000010 /* FirestoreService.swift */; };
+		F1000011 /* StorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000011 /* StorageService.swift */; };
+		F1000012 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000012 /* NotificationService.swift */; };
+		F1000013 /* ChatService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000013 /* ChatService.swift */; };
+		F1000014 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000014 /* Constants.swift */; };
+		F1000015 /* View+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000015 /* View+Extensions.swift */; };
+		F1000016 /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000016 /* AuthViewModel.swift */; };
+		F1000017 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000017 /* LoginView.swift */; };
+		F1000018 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000018 /* MainTabView.swift */; };
+		F1000019 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000019 /* HomeView.swift */; };
+		F1000020 /* BranchesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000020 /* BranchesView.swift */; };
+		F1000021 /* ServicesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000021 /* ServicesView.swift */; };
+		F1000022 /* BookingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000022 /* BookingView.swift */; };
+		F1000023 /* AppointmentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000023 /* AppointmentsView.swift */; };
+		F1000024 /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000024 /* GalleryView.swift */; };
+		F1000025 /* ArticlesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000025 /* ArticlesView.swift */; };
+		F1000026 /* VideosView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000026 /* VideosView.swift */; };
+		F1000027 /* ChatListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000027 /* ChatListView.swift */; };
+		F1000028 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000028 /* ProfileView.swift */; };
+		F1000029 /* AdminDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000029 /* AdminDashboardView.swift */; };
+		F1000030 /* AdminAppointmentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000030 /* AdminAppointmentsView.swift */; };
+		F1000031 /* AdminCustomersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000031 /* AdminCustomersView.swift */; };
+		F1000032 /* AdminChatListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000032 /* AdminChatListView.swift */; };
+		F1000033 /* AdminContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000033 /* AdminContentView.swift */; };
+		F1000034 /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000034 /* PrimaryButton.swift */; };
+		F1000035 /* InfoCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000035 /* InfoCard.swift */; };
+		F1000036 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F2000036 /* Assets.xcassets */; };
+		F1000037 /* TeamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000040 /* TeamView.swift */; };
+		F1000038 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = F2000041 /* GoogleService-Info.plist */; };
+		F1000039 /* SalonConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000042 /* SalonConfig.swift */; };
+		F1000040 /* ImageUploadService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000043 /* ImageUploadService.swift */; };
+		F1000041 /* AdminTeamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000044 /* AdminTeamView.swift */; };
+		F1000042 /* AdminBranchesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000045 /* AdminBranchesView.swift */; };
+		F1000043 /* AdminServicesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000046 /* AdminServicesView.swift */; };
+		F1000044 /* AdminGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000047 /* AdminGalleryView.swift */; };
+		F1000045 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000048 /* SettingsView.swift */; };
+		F1000046 /* AdminAnnouncementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000049 /* AdminAnnouncementsView.swift */; };
+		F1000047 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000050 /* OnboardingView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		E1000001 /* KuaforApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KuaforApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F2000001 /* KuaforApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KuaforApp.swift; sourceTree = "<group>"; };
+		F2000002 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		F2000003 /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
+		F2000004 /* Branch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Branch.swift; sourceTree = "<group>"; };
+		F2000005 /* Service.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Service.swift; sourceTree = "<group>"; };
+		F2000006 /* Appointment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Appointment.swift; sourceTree = "<group>"; };
+		F2000007 /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
+		F2000008 /* Content.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Content.swift; sourceTree = "<group>"; };
+		F2000009 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		F2000010 /* FirestoreService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirestoreService.swift; sourceTree = "<group>"; };
+		F2000011 /* StorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageService.swift; sourceTree = "<group>"; };
+		F2000012 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		F2000013 /* ChatService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatService.swift; sourceTree = "<group>"; };
+		F2000014 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		F2000015 /* View+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Extensions.swift"; sourceTree = "<group>"; };
+		F2000016 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		F2000017 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		F2000018 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		F2000019 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		F2000020 /* BranchesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BranchesView.swift; sourceTree = "<group>"; };
+		F2000021 /* ServicesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServicesView.swift; sourceTree = "<group>"; };
+		F2000022 /* BookingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingView.swift; sourceTree = "<group>"; };
+		F2000023 /* AppointmentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentsView.swift; sourceTree = "<group>"; };
+		F2000024 /* GalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryView.swift; sourceTree = "<group>"; };
+		F2000025 /* ArticlesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArticlesView.swift; sourceTree = "<group>"; };
+		F2000026 /* VideosView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideosView.swift; sourceTree = "<group>"; };
+		F2000027 /* ChatListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatListView.swift; sourceTree = "<group>"; };
+		F2000028 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		F2000029 /* AdminDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminDashboardView.swift; sourceTree = "<group>"; };
+		F2000030 /* AdminAppointmentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminAppointmentsView.swift; sourceTree = "<group>"; };
+		F2000031 /* AdminCustomersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminCustomersView.swift; sourceTree = "<group>"; };
+		F2000032 /* AdminChatListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminChatListView.swift; sourceTree = "<group>"; };
+		F2000033 /* AdminContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminContentView.swift; sourceTree = "<group>"; };
+		F2000034 /* PrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButton.swift; sourceTree = "<group>"; };
+		F2000035 /* InfoCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoCard.swift; sourceTree = "<group>"; };
+		F2000036 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F2000037 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F2000038 /* KuaforApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KuaforApp.entitlements; sourceTree = "<group>"; };
+		F2000039 /* KuaforAppRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KuaforAppRelease.entitlements; sourceTree = "<group>"; };
+		F2000040 /* TeamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamView.swift; sourceTree = "<group>"; };
+		F2000041 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		F2000042 /* SalonConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalonConfig.swift; sourceTree = "<group>"; };
+		F2000043 /* ImageUploadService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageUploadService.swift; sourceTree = "<group>"; };
+		F2000044 /* AdminTeamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminTeamView.swift; sourceTree = "<group>"; };
+		F2000045 /* AdminBranchesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminBranchesView.swift; sourceTree = "<group>"; };
+		F2000046 /* AdminServicesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminServicesView.swift; sourceTree = "<group>"; };
+		F2000047 /* AdminGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminGalleryView.swift; sourceTree = "<group>"; };
+		F2000048 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F2000049 /* AdminAnnouncementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminAnnouncementsView.swift; sourceTree = "<group>"; };
+		F2000050 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E1000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA60ED0A2EF5CA3E00DBB5D9 /* FirebaseStorage in Frameworks */,
+				DA60ED092EF5CA3E00DBB5D9 /* FirebaseMessaging in Frameworks */,
+				DA60ED082EF5CA3E00DBB5D9 /* FirebaseInAppMessaging-Beta in Frameworks */,
+				DA60ED072EF5CA3E00DBB5D9 /* FirebaseFirestore in Frameworks */,
+				DA60ED062EF5CA3E00DBB5D9 /* FirebaseDatabase in Frameworks */,
+				DA60ED052EF5CA3E00DBB5D9 /* FirebaseCrashlytics in Frameworks */,
+				DA60ED042EF5CA3E00DBB5D9 /* FirebaseCore in Frameworks */,
+				DA60ED032EF5CA3E00DBB5D9 /* FirebaseAuthCombine-Community in Frameworks */,
+				DA60ED022EF5CA3E00DBB5D9 /* FirebaseAuth in Frameworks */,
+				DA60ED012EF5CA3E00DBB5D9 /* FirebaseAnalytics in Frameworks */,
+				DA60ED002EF5CA3E00DBB5D9 /* FirebaseAI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E1000003 = {
+			isa = PBXGroup;
+			children = (
+				E1000004 /* KuaforApp */,
+				E1000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E1000004 /* KuaforApp */ = {
+			isa = PBXGroup;
+			children = (
+				G1000001 /* App */,
+				G1000002 /* Core */,
+				G1000003 /* Features */,
+				G1000004 /* Components */,
+				G1000005 /* Resources */,
+				F2000037 /* Info.plist */,
+				F2000038 /* KuaforApp.entitlements */,
+				F2000039 /* KuaforAppRelease.entitlements */,
+				F2000041 /* GoogleService-Info.plist */,
+			);
+			path = KuaforApp;
+			sourceTree = "<group>";
+		};
+		E1000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E1000001 /* KuaforApp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		G1000001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F2000001 /* KuaforApp.swift */,
+				F2000002 /* AppDelegate.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		G1000002 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				G1000035 /* Config */,
+				G1000006 /* Models */,
+				G1000007 /* Services */,
+				G1000008 /* Utilities */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		G1000003 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				G1000009 /* Auth */,
+				G1000010 /* Home */,
+				G1000011 /* Branches */,
+				G1000012 /* Services */,
+				G1000013 /* Appointments */,
+				G1000014 /* Gallery */,
+				G1000015 /* Content */,
+				G1000016 /* Chat */,
+				G1000017 /* Profile */,
+				G1000018 /* Admin */,
+				G1000033 /* Team */,
+				G1000036 /* Settings */,
+				G1000038 /* Onboarding */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		G1000004 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				G1000019 /* Buttons */,
+				G1000020 /* Cards */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		G1000005 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F2000036 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		G1000006 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F2000003 /* User.swift */,
+				F2000004 /* Branch.swift */,
+				F2000005 /* Service.swift */,
+				F2000006 /* Appointment.swift */,
+				F2000007 /* ChatMessage.swift */,
+				F2000008 /* Content.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		G1000007 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F2000009 /* AuthService.swift */,
+				F2000010 /* FirestoreService.swift */,
+				F2000011 /* StorageService.swift */,
+				F2000012 /* NotificationService.swift */,
+				F2000013 /* ChatService.swift */,
+				F2000043 /* ImageUploadService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		G1000008 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				F2000014 /* Constants.swift */,
+				G1000021 /* Extensions */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		G1000009 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				G1000022 /* ViewModels */,
+				G1000023 /* Views */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		G1000010 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				G1000024 /* Views */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		G1000011 /* Branches */ = {
+			isa = PBXGroup;
+			children = (
+				G1000025 /* Views */,
+			);
+			path = Branches;
+			sourceTree = "<group>";
+		};
+		G1000012 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				G1000026 /* Views */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		G1000013 /* Appointments */ = {
+			isa = PBXGroup;
+			children = (
+				G1000027 /* Views */,
+			);
+			path = Appointments;
+			sourceTree = "<group>";
+		};
+		G1000014 /* Gallery */ = {
+			isa = PBXGroup;
+			children = (
+				G1000028 /* Views */,
+			);
+			path = Gallery;
+			sourceTree = "<group>";
+		};
+		G1000015 /* Content */ = {
+			isa = PBXGroup;
+			children = (
+				G1000029 /* Views */,
+			);
+			path = Content;
+			sourceTree = "<group>";
+		};
+		G1000016 /* Chat */ = {
+			isa = PBXGroup;
+			children = (
+				G1000030 /* Views */,
+			);
+			path = Chat;
+			sourceTree = "<group>";
+		};
+		G1000017 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				G1000031 /* Views */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		G1000018 /* Admin */ = {
+			isa = PBXGroup;
+			children = (
+				G1000032 /* Views */,
+			);
+			path = Admin;
+			sourceTree = "<group>";
+		};
+		G1000019 /* Buttons */ = {
+			isa = PBXGroup;
+			children = (
+				F2000034 /* PrimaryButton.swift */,
+			);
+			path = Buttons;
+			sourceTree = "<group>";
+		};
+		G1000020 /* Cards */ = {
+			isa = PBXGroup;
+			children = (
+				F2000035 /* InfoCard.swift */,
+			);
+			path = Cards;
+			sourceTree = "<group>";
+		};
+		G1000021 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				F2000015 /* View+Extensions.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		G1000022 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				F2000016 /* AuthViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		G1000023 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2000017 /* LoginView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G1000024 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2000018 /* MainTabView.swift */,
+				F2000019 /* HomeView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G1000025 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2000020 /* BranchesView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G1000026 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2000021 /* ServicesView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G1000027 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2000022 /* BookingView.swift */,
+				F2000023 /* AppointmentsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G1000028 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2000024 /* GalleryView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G1000029 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2000025 /* ArticlesView.swift */,
+				F2000026 /* VideosView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G1000030 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2000027 /* ChatListView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G1000031 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2000028 /* ProfileView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G1000032 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2000029 /* AdminDashboardView.swift */,
+				F2000030 /* AdminAppointmentsView.swift */,
+				F2000031 /* AdminCustomersView.swift */,
+				F2000032 /* AdminChatListView.swift */,
+				F2000033 /* AdminContentView.swift */,
+				F2000044 /* AdminTeamView.swift */,
+				F2000045 /* AdminBranchesView.swift */,
+				F2000046 /* AdminServicesView.swift */,
+				F2000047 /* AdminGalleryView.swift */,
+				F2000049 /* AdminAnnouncementsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G1000033 /* Team */ = {
+			isa = PBXGroup;
+			children = (
+				G1000034 /* Views */,
+			);
+			path = Team;
+			sourceTree = "<group>";
+		};
+		G1000034 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2000040 /* TeamView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G1000035 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				F2000042 /* SalonConfig.swift */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		G1000036 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				G1000037 /* Views */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		G1000037 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2000048 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G1000038 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				G1000039 /* Views */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		G1000039 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2000050 /* OnboardingView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E1000010 /* KuaforApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1000020 /* Build configuration list for PBXNativeTarget "KuaforApp" */;
+			buildPhases = (
+				E1000011 /* Sources */,
+				E1000002 /* Frameworks */,
+				E1000012 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KuaforApp;
+			packageProductDependencies = (
+				DA60ECE92EF5A31200DBB5D9 /* FirebaseAI */,
+				DA60ECEA2EF5A31200DBB5D9 /* FirebaseAnalytics */,
+				DA60ECEB2EF5A31200DBB5D9 /* FirebaseAuth */,
+				DA60ECEC2EF5A31200DBB5D9 /* FirebaseAuthCombine-Community */,
+				DA60ECED2EF5A31200DBB5D9 /* FirebaseCore */,
+				DA60ECEE2EF5A31200DBB5D9 /* FirebaseCrashlytics */,
+				DA60ECEF2EF5A31200DBB5D9 /* FirebaseDatabase */,
+				DA60ECF02EF5A31200DBB5D9 /* FirebaseFirestore */,
+				DA60ECF12EF5A31200DBB5D9 /* FirebaseInAppMessaging-Beta */,
+				DA60ECF22EF5A31200DBB5D9 /* FirebaseMessaging */,
+				DA60ECF32EF5A31200DBB5D9 /* FirebaseStorage */,
+			);
+			productName = KuaforApp;
+			productReference = E1000001 /* KuaforApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E1000030 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					E1000010 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = E1000040 /* Build configuration list for PBXProject "KuaforApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				tr,
+				Base,
+			);
+			mainGroup = E1000003;
+			packageReferences = (
+				DA60ECE82EF5A31100DBB5D9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			productRefGroup = E1000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E1000010 /* KuaforApp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E1000012 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1000036 /* Assets.xcassets in Resources */,
+				F1000038 /* GoogleService-Info.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E1000011 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1000001 /* KuaforApp.swift in Sources */,
+				F1000002 /* AppDelegate.swift in Sources */,
+				F1000003 /* User.swift in Sources */,
+				F1000004 /* Branch.swift in Sources */,
+				F1000005 /* Service.swift in Sources */,
+				F1000006 /* Appointment.swift in Sources */,
+				F1000007 /* ChatMessage.swift in Sources */,
+				F1000008 /* Content.swift in Sources */,
+				F1000009 /* AuthService.swift in Sources */,
+				F1000010 /* FirestoreService.swift in Sources */,
+				F1000011 /* StorageService.swift in Sources */,
+				F1000012 /* NotificationService.swift in Sources */,
+				F1000013 /* ChatService.swift in Sources */,
+				F1000014 /* Constants.swift in Sources */,
+				F1000015 /* View+Extensions.swift in Sources */,
+				F1000016 /* AuthViewModel.swift in Sources */,
+				F1000017 /* LoginView.swift in Sources */,
+				F1000018 /* MainTabView.swift in Sources */,
+				F1000019 /* HomeView.swift in Sources */,
+				F1000020 /* BranchesView.swift in Sources */,
+				F1000021 /* ServicesView.swift in Sources */,
+				F1000022 /* BookingView.swift in Sources */,
+				F1000023 /* AppointmentsView.swift in Sources */,
+				F1000024 /* GalleryView.swift in Sources */,
+				F1000025 /* ArticlesView.swift in Sources */,
+				F1000026 /* VideosView.swift in Sources */,
+				F1000027 /* ChatListView.swift in Sources */,
+				F1000028 /* ProfileView.swift in Sources */,
+				F1000029 /* AdminDashboardView.swift in Sources */,
+				F1000030 /* AdminAppointmentsView.swift in Sources */,
+				F1000031 /* AdminCustomersView.swift in Sources */,
+				F1000032 /* AdminChatListView.swift in Sources */,
+				F1000033 /* AdminContentView.swift in Sources */,
+				F1000034 /* PrimaryButton.swift in Sources */,
+				F1000035 /* InfoCard.swift in Sources */,
+				F1000037 /* TeamView.swift in Sources */,
+				F1000039 /* SalonConfig.swift in Sources */,
+				F1000040 /* ImageUploadService.swift in Sources */,
+				F1000041 /* AdminTeamView.swift in Sources */,
+				F1000042 /* AdminBranchesView.swift in Sources */,
+				F1000043 /* AdminServicesView.swift in Sources */,
+				F1000044 /* AdminGalleryView.swift in Sources */,
+				F1000045 /* SettingsView.swift in Sources */,
+				F1000046 /* AdminAnnouncementsView.swift in Sources */,
+				F1000047 /* OnboardingView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		E1000050 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = KuaforApp/KuaforApp.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = T32BWRK46Q;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KuaforApp/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bca.kuafor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E1000051 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = KuaforApp/KuaforAppRelease.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = T32BWRK46Q;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KuaforApp/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bca.kuafor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E1000020 /* Build configuration list for PBXNativeTarget "KuaforApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1000050 /* Debug */,
+				E1000051 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1000040 /* Build configuration list for PBXProject "KuaforApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1000050 /* Debug */,
+				E1000051 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		DA60ECE82EF5A31100DBB5D9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.7.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DA60ECE92EF5A31200DBB5D9 /* FirebaseAI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DA60ECE82EF5A31100DBB5D9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAI;
+		};
+		DA60ECEA2EF5A31200DBB5D9 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DA60ECE82EF5A31100DBB5D9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		DA60ECEB2EF5A31200DBB5D9 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DA60ECE82EF5A31100DBB5D9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		DA60ECEC2EF5A31200DBB5D9 /* FirebaseAuthCombine-Community */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DA60ECE82EF5A31100DBB5D9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseAuthCombine-Community";
+		};
+		DA60ECED2EF5A31200DBB5D9 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DA60ECE82EF5A31100DBB5D9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		DA60ECEE2EF5A31200DBB5D9 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DA60ECE82EF5A31100DBB5D9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		DA60ECEF2EF5A31200DBB5D9 /* FirebaseDatabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DA60ECE82EF5A31100DBB5D9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseDatabase;
+		};
+		DA60ECF02EF5A31200DBB5D9 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DA60ECE82EF5A31100DBB5D9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		DA60ECF12EF5A31200DBB5D9 /* FirebaseInAppMessaging-Beta */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DA60ECE82EF5A31100DBB5D9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseInAppMessaging-Beta";
+		};
+		DA60ECF22EF5A31200DBB5D9 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DA60ECE82EF5A31100DBB5D9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		DA60ECF32EF5A31200DBB5D9 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DA60ECE82EF5A31100DBB5D9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = E1000030 /* Project object */;
+}
