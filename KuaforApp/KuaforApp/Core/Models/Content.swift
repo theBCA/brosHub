@@ -93,6 +93,7 @@ struct HairStyle: Identifiable, Codable, Equatable {
     var tags: [String]
     var isFeatured: Bool
     var sortOrder: Int
+    var branchId: String?
     var createdAt: Date
     
     // MARK: - Initialization
@@ -105,6 +106,7 @@ struct HairStyle: Identifiable, Codable, Equatable {
         tags: [String] = [],
         isFeatured: Bool = false,
         sortOrder: Int = 0,
+        branchId: String? = nil,
         createdAt: Date = Date()
     ) {
         self.id = id
@@ -115,6 +117,7 @@ struct HairStyle: Identifiable, Codable, Equatable {
         self.tags = tags
         self.isFeatured = isFeatured
         self.sortOrder = sortOrder
+        self.branchId = branchId
         self.createdAt = createdAt
     }
 }
@@ -129,6 +132,7 @@ struct Announcement: Identifiable, Codable, Equatable {
     var actionURL: String?
     var actionType: ActionType?
     var targetAudience: TargetAudience
+    var branchId: String?
     var isActive: Bool
     var startDate: Date
     var endDate: Date?
@@ -202,6 +206,7 @@ struct Announcement: Identifiable, Codable, Equatable {
         actionURL: String? = nil,
         actionType: ActionType? = nil,
         targetAudience: TargetAudience = .all,
+        branchId: String? = nil,
         isActive: Bool = true,
         startDate: Date = Date(),
         endDate: Date? = nil,
@@ -216,6 +221,7 @@ struct Announcement: Identifiable, Codable, Equatable {
         self.actionURL = actionURL
         self.actionType = actionType
         self.targetAudience = targetAudience
+        self.branchId = branchId
         self.isActive = isActive
         self.startDate = startDate
         self.endDate = endDate

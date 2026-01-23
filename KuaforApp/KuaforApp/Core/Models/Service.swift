@@ -10,6 +10,7 @@ struct Service: Identifiable, Codable, Equatable, Hashable {
     var durationMinutes: Int
     var priceInCents: Int
     var imageURL: String?
+    var branchId: String? // Optional: if nil, it might be a global template or just unassigned
     var isActive: Bool
     var sortOrder: Int
     
@@ -39,6 +40,7 @@ struct Service: Identifiable, Codable, Equatable, Hashable {
         durationMinutes: Int,
         priceInCents: Int,
         imageURL: String? = nil,
+        branchId: String? = nil,
         isActive: Bool = true,
         sortOrder: Int = 0
     ) {
@@ -49,6 +51,7 @@ struct Service: Identifiable, Codable, Equatable, Hashable {
         self.durationMinutes = durationMinutes
         self.priceInCents = priceInCents
         self.imageURL = imageURL
+        self.branchId = branchId
         self.isActive = isActive
         self.sortOrder = sortOrder
     }

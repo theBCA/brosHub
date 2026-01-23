@@ -3,6 +3,11 @@ import SwiftUI
 // MARK: - Admin Chat List View
 struct AdminChatListView: View {
     @StateObject private var chatService = ChatService.shared
+    let branchId: String?
+    
+    init(branchId: String? = nil) {
+        self.branchId = branchId
+    }
     
     var body: some View {
         ZStack {
@@ -18,7 +23,7 @@ struct AdminChatListView: View {
         .navigationTitle("Mesajlar")
         .navigationBarTitleDisplayMode(.large)
         .onAppear {
-            chatService.startListeningToConversations()
+            chatService.startListeningToConversations(branchId: branchId)
         }
         .onDisappear {
             chatService.stopListeningToConversations()

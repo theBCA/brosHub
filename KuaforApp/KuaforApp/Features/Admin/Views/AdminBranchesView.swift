@@ -522,10 +522,16 @@ class AdminBranchesViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var error: String?
     
+    private let firestoreService: FirestoreServiceProtocol
+    
+    init(firestoreService: FirestoreServiceProtocol = FirestoreService.shared) {
+        self.firestoreService = firestoreService
+    }
+    
     func loadBranches() async {
         isLoading = true
         do {
-            branches = try await FirestoreService.shared.fetchAllBranches()
+            branches = try await firestoreService.fetchAllBranches()
         } catch {
             self.error = error.localizedDescription
         }
@@ -534,7 +540,7 @@ class AdminBranchesViewModel: ObservableObject {
     
     func addBranch(_ branch: Branch) async {
         do {
-            try await FirestoreService.shared.createBranch(branch)
+            try await firestoreService.createBranch(branch)
             await loadBranches()
         } catch {
             self.error = error.localizedDescription
@@ -543,7 +549,7 @@ class AdminBranchesViewModel: ObservableObject {
     
     func updateBranch(_ branch: Branch) async {
         do {
-            try await FirestoreService.shared.updateBranch(branch)
+            try await firestoreService.updateBranch(branch)
             await loadBranches()
         } catch {
             self.error = error.localizedDescription
@@ -553,7 +559,7 @@ class AdminBranchesViewModel: ObservableObject {
     func deleteBranch(_ branch: Branch) async {
         guard let id = branch.id else { return }
         do {
-            try await FirestoreService.shared.deleteBranch(id: id)
+            try await firestoreService.deleteBranch(id: id)
             await loadBranches()
         } catch {
             self.error = error.localizedDescription

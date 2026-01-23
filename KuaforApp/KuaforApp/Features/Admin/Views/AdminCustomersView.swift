@@ -2,8 +2,12 @@ import SwiftUI
 
 // MARK: - Admin Customers View
 struct AdminCustomersView: View {
-    @StateObject private var viewModel = AdminCustomersViewModel()
-    @State private var searchText = ""
+    @StateObject private var viewModel: AdminCustomersViewModel
+    @State private var searchText: String = ""
+
+    init(branchId: String? = nil) {
+        _viewModel = StateObject(wrappedValue: AdminCustomersViewModel(branchId: branchId))
+    }
     
     var body: some View {
         ZStack {
@@ -298,19 +302,27 @@ struct MiniAppointmentCard: View {
     }
 }
 
-// MARK: - ViewModels
 @MainActor
 class AdminCustomersViewModel: ObservableObject {
     @Published var customers: [User] = []
     @Published var isLoading = false
     
     private let firestoreService = FirestoreService.shared
+    let branchId: String?
+    
+    init(branchId: String? = nil) {
+        self.branchId = branchId
+    }
     
     func loadCustomers() async {
         isLoading = true
         
         do {
-            customers = try await firestoreService.fetchAllCustomers()
+            if let branchId = branchId {
+                customers = try await firestoreService.fetchCustomers(forBranch: branchId)
+            } else {
+                customers = try await firestoreService.fetchAllCustomers(limit: 100)
+            }
         } catch {
             print("Error loading customers: \(error)")
         }
@@ -325,10 +337,11 @@ class AdminCustomerDetailViewModel: ObservableObject {
     @Published var appointments: [Appointment] = []
     @Published var isLoading = false
     
-    private let firestoreService = FirestoreService.shared
+    private let firestoreService: FirestoreServiceProtocol
     
-    init(customerId: String) {
+    init(customerId: String, firestoreService: FirestoreServiceProtocol = FirestoreService.shared) {
         self.customerId = customerId
+        self.firestoreService = firestoreService
     }
     
     func loadCustomerAppointments() async {
@@ -337,6 +350,7 @@ class AdminCustomerDetailViewModel: ObservableObject {
         isLoading = true
         
         do {
+            // Fetch appointments for this specific customer
             appointments = try await firestoreService.fetchAppointments(forCustomer: customerId)
         } catch {
             print("Error loading appointments: \(error)")

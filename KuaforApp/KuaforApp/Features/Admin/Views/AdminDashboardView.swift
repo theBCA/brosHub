@@ -1,9 +1,12 @@
 import SwiftUI
+import FirebaseAuth
 
 // MARK: - Admin Dashboard View
 struct AdminDashboardView: View {
     @StateObject private var viewModel = AdminDashboardViewModel()
+    @StateObject private var branchesViewModel = AdminBranchesViewModel() // For "My Salon" edit
     @State private var selectedDate = Date()
+    @State private var showingMyBranch = false
     
     var body: some View {
         NavigationStack {
@@ -29,6 +32,11 @@ struct AdminDashboardView: View {
             .navigationBarTitleDisplayMode(.large)
             .refreshable {
                 await viewModel.loadDashboardData()
+            }
+        }
+        .sheet(isPresented: $showingMyBranch) {
+            if let branch = viewModel.myBranch {
+                AddEditBranchView(viewModel: branchesViewModel, existingBranch: branch)
             }
         }
         .task {
@@ -116,40 +124,67 @@ struct AdminDashboardView: View {
                 GridItem(.flexible()),
                 GridItem(.flexible())
             ], spacing: 12) {
-                NavigationLink(destination: AdminAppointmentsView()) {
+                NavigationLink(destination: AdminAppointmentsView(branchId: viewModel.currentUser?.branchId)) {
                     QuickActionButton(icon: "calendar", title: "Randevular")
                 }
                 
-                NavigationLink(destination: AdminCustomersView()) {
-                    QuickActionButton(icon: "person.2", title: "Müşteriler")
-                }
-                
-                NavigationLink(destination: AdminChatListView()) {
-                    QuickActionButton(icon: "bubble.left.and.bubble.right", title: "Mesajlar")
-                }
-                
-                NavigationLink(destination: AdminContentView()) {
-                    QuickActionButton(icon: "doc.text", title: "İçerik Yönetimi")
-                }
-                
-                NavigationLink(destination: AdminTeamView()) {
-                    QuickActionButton(icon: "scissors", title: "Ekip Yönetimi")
-                }
-                
-                NavigationLink(destination: AdminBranchesView()) {
-                    QuickActionButton(icon: "mappin.circle", title: "Şube Yönetimi")
-                }
-                
-                NavigationLink(destination: AdminServicesView()) {
-                    QuickActionButton(icon: "list.bullet", title: "Hizmetler")
-                }
-                
-                NavigationLink(destination: AdminGalleryView()) {
-                    QuickActionButton(icon: "photo.stack", title: "Galeri")
-                }
-                
-                NavigationLink(destination: AdminAnnouncementsView()) {
-                    QuickActionButton(icon: "megaphone", title: "Duyurular")
+                if viewModel.isSalonOwner {
+                    // Salon Owner Specific Actions
+                    Button(action: { showingMyBranch = true }) {
+                        QuickActionButton(icon: "mappin.circle", title: "Şubem")
+                    }
+                    
+                    NavigationLink(destination: AdminTeamView(branchId: viewModel.currentUser?.branchId)) {
+                        QuickActionButton(icon: "scissors", title: "Ekip Yönetimi")
+                    }
+                    
+                    NavigationLink(destination: AdminServicesView(branchId: viewModel.currentUser?.branchId)) {
+                        QuickActionButton(icon: "list.bullet", title: "Hizmetler")
+                    }
+                    
+                    NavigationLink(destination: AdminGalleryView(branchId: viewModel.currentUser?.branchId)) {
+                        QuickActionButton(icon: "photo.stack", title: "Galeri")
+                    }
+                    
+                    NavigationLink(destination: AdminAnnouncementsView(branchId: viewModel.currentUser?.branchId)) {
+                        QuickActionButton(icon: "megaphone", title: "Duyurular")
+                    }
+
+                } else {
+                    // Global Admin Actions
+                    NavigationLink(destination: AdminCustomersView()) {
+                        QuickActionButton(icon: "person.2", title: "Müşteriler")
+                    }
+                    
+                    NavigationLink(destination: AdminChatListView()) {
+                        QuickActionButton(icon: "bubble.left.and.bubble.right", title: "Mesajlar")
+                    }
+                    
+                    NavigationLink(destination: AdminTeamView()) {
+                        QuickActionButton(icon: "scissors", title: "Ekip Yönetimi")
+                    }
+                    
+                    NavigationLink(destination: AdminBranchesView()) {
+                        QuickActionButton(icon: "mappin.circle", title: "Şube Yönetimi")
+                    }
+                    
+                    NavigationLink(destination: AdminServicesView()) {
+                        QuickActionButton(icon: "list.bullet", title: "Hizmetler")
+                    }
+                    
+                    NavigationLink(destination: AdminGalleryView()) {
+                        QuickActionButton(icon: "photo.stack", title: "Galeri")
+                    }
+                    
+                    NavigationLink(destination: AdminAnnouncementsView()) {
+                        QuickActionButton(icon: "megaphone", title: "Duyurular")
+                    }
+                    
+                    Button(action: {
+                        try? AuthService.shared.signOut()
+                    }) {
+                        QuickActionButton(icon: "rectangle.portrait.and.arrow.right", title: "Çıkış Yap")
+                    }
                 }
             }
         }
@@ -266,31 +301,60 @@ class AdminDashboardViewModel: ObservableObject {
     @Published var totalCustomersCount = 0
     @Published var unreadMessagesCount = 0
     @Published var isLoading = false
+    @Published var currentUser: User?
+    @Published var myBranch: Branch?
     
-    private let firestoreService = FirestoreService.shared
+    var isSalonOwner: Bool {
+        currentUser?.isAdmin == true && currentUser?.branchId != nil
+    }
+    
+    private let firestoreService: FirestoreServiceProtocol
+    
+    init(firestoreService: FirestoreServiceProtocol = FirestoreService.shared) {
+        self.firestoreService = firestoreService
+    }
     
     func loadDashboardData() async {
         isLoading = true
         
+        // Load current user
+        if let uid = FirebaseAuth.Auth.auth().currentUser?.uid {
+             currentUser = try? await firestoreService.fetchUser(uid)
+        }
+        
+        // If Salon Owner, load specific branch
+        if let branchId = currentUser?.branchId {
+            branchIdFilter = branchId
+            myBranch = try? await firestoreService.fetchBranch(id: branchId)
+        }
+        
         // Load today's appointments
         do {
-            todayAppointments = try await firestoreService.fetchAllAppointments(forDate: Date())
+            if let branchId = branchIdFilter {
+                todayAppointments = try await firestoreService.fetchAppointments(forBranch: branchId, date: Date())
+            } else {
+                todayAppointments = try await firestoreService.fetchAllAppointments(forDate: Date())
+            }
             todayAppointmentsCount = todayAppointments.count
             pendingAppointmentsCount = todayAppointments.filter { $0.status == .pending }.count
         } catch {
             print("Error loading appointments: \(error)")
         }
         
-        // Load customer count
-        do {
-            let customers = try await firestoreService.fetchAllCustomers(limit: 1000)
-            totalCustomersCount = customers.count
-        } catch {
-            print("Error loading customers: \(error)")
+        // Load customer count (Global only)
+        if branchIdFilter == nil {
+            do {
+                let customers = try await firestoreService.fetchAllCustomers(limit: 1000)
+                totalCustomersCount = customers.count
+            } catch {
+                print("Error loading customers: \(error)")
+            }
         }
         
         isLoading = false
     }
+    
+    private var branchIdFilter: String?
 }
 
 // MARK: - Preview

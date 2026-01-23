@@ -1,10 +1,54 @@
 import Foundation
 import FirebaseFirestore
 
+// MARK: - Firestore Service Protocol
+protocol FirestoreServiceProtocol {
+    func fetchUser(_ uid: String) async throws -> User?
+    func fetchBranch(id: String) async throws -> Branch?
+    func fetchAllBranches() async throws -> [Branch]
+    func fetchBranches() async throws -> [Branch]
+    func fetchAppointments(forBranch branchId: String, date: Date) async throws -> [Appointment]
+    func fetchAppointments(forStaff staffId: String, date: Date) async throws -> [Appointment]
+    func fetchAppointments(forCustomer customerId: String) async throws -> [Appointment]
+    func fetchUpcomingAppointments(forCustomer customerId: String) async throws -> [Appointment]
+    func fetchAllAppointments(forDate date: Date) async throws -> [Appointment]
+    func updateAppointmentStatus(appointmentId: String, status: AppConstants.AppointmentStatus, cancelReason: String?) async throws
+    func fetchAllCustomers(limit: Int) async throws -> [User]
+    func fetchCustomers(forBranch branchId: String) async throws -> [User]
+    func searchCustomers(query: String) async throws -> [User]
+    func fetchStylists() async throws -> [Stylist]
+    func fetchStylists(forBranch branchId: String) async throws -> [Stylist]
+    func createStylist(_ stylist: Stylist) async throws -> String
+    func updateStylist(_ stylist: Stylist) async throws
+    func deleteStylist(id: String) async throws
+    func fetchServices(forBranch branchId: String) async throws -> [Service]
+    func fetchServices() async throws -> [Service]
+    func fetchAllServices() async throws -> [Service]
+    func searchServices(query: String) async throws -> [Service]
+    func searchBranches(query: String) async throws -> [Branch]
+    func fetchAvailableTimeSlots(branchId: String, staffId: String?, date: Date, duration: Int) async throws -> [TimeSlot]
+    func createAppointment(_ appointment: Appointment) async throws -> String
+    func createBranch(_ branch: Branch) async throws
+    func updateBranch(_ branch: Branch) async throws
+    func deleteBranch(id: String) async throws
+    func fetchArticles(limit: Int) async throws -> [Content]
+    func fetchVideos(limit: Int) async throws -> [Content]
+    func incrementContentViewCount(contentId: String) async throws
+    func fetchFeaturedHairStyles() async throws -> [HairStyle]
+    func fetchActiveAnnouncements() async throws -> [Announcement]
+    func createContent(_ content: Content) async throws -> String
+    func seedInitialDataIfNeeded() async
+    func rescheduleAppointment(appointmentId: String, newDateTime: Date, newEndTime: Date) async throws
+    func fetchHairStyles(category: String?, limit: Int) async throws -> [HairStyle]
+    func createService(_ service: Service) async throws
+    func updateService(_ service: Service) async throws
+    func deleteService(id: String) async throws
+}
+
 // MARK: - Firestore Service
 @MainActor
-class FirestoreService {
-    static let shared = FirestoreService()
+class FirestoreService: FirestoreServiceProtocol {
+    static let shared: FirestoreServiceProtocol = FirestoreService()
     
     private let db = Firestore.firestore()
     
@@ -80,6 +124,14 @@ class FirestoreService {
         return snapshot.documents.compactMap { try? $0.data(as: Service.self) }.sorted { $0.sortOrder < $1.sortOrder }
     }
     
+    func fetchServices(forBranch branchId: String) async throws -> [Service] {
+        let snapshot = try await db.collection(AppConstants.Collections.services)
+            .whereField("branchId", isEqualTo: branchId)
+            .getDocuments()
+        
+        return snapshot.documents.compactMap { try? $0.data(as: Service.self) }.sorted { $0.sortOrder < $1.sortOrder }
+    }
+    
     func createService(_ service: Service) async throws {
         let docRef = db.collection(AppConstants.Collections.services).document()
         var newService = service
@@ -97,13 +149,13 @@ class FirestoreService {
     }
     
     // MARK: - Staff
-    func fetchStaff(branchId: String) async throws -> [Staff] {
+    func fetchStaff(branchId: String) async throws -> [Stylist] {
         let snapshot = try await db.collection(AppConstants.Collections.staff)
             .whereField("branchId", isEqualTo: branchId)
             .whereField("isActive", isEqualTo: true)
             .getDocuments()
         
-        return snapshot.documents.compactMap { try? $0.data(as: Staff.self) }
+        return snapshot.documents.compactMap { try? $0.data(as: Stylist.self) }
     }
     
     // MARK: - Appointments
@@ -143,6 +195,21 @@ class FirestoreService {
         
         let snapshot = try await db.collection(AppConstants.Collections.appointments)
             .whereField("branchId", isEqualTo: branchId)
+            .whereField("dateTime", isGreaterThanOrEqualTo: Timestamp(date: startOfDay))
+            .whereField("dateTime", isLessThanOrEqualTo: Timestamp(date: endOfDay))
+            .order(by: "dateTime")
+            .getDocuments()
+        
+        return snapshot.documents.compactMap { try? $0.data(as: Appointment.self) }
+    }
+    
+    func fetchAppointments(forStaff staffId: String, date: Date) async throws -> [Appointment] {
+        let startOfDay = date.startOfDay
+        let endOfDay = date.endOfDay
+        
+        // Note: This requires a composite index on [staffId, dateTime]
+        let snapshot = try await db.collection(AppConstants.Collections.appointments)
+            .whereField("staffId", isEqualTo: staffId)
             .whereField("dateTime", isGreaterThanOrEqualTo: Timestamp(date: startOfDay))
             .whereField("dateTime", isLessThanOrEqualTo: Timestamp(date: endOfDay))
             .order(by: "dateTime")
@@ -193,7 +260,7 @@ class FirestoreService {
     }
     
     // MARK: - Available Time Slots
-    func fetchAvailableTimeSlots(branchId: String, date: Date, duration: Int) async throws -> [TimeSlot] {
+    func fetchAvailableTimeSlots(branchId: String, staffId: String? = nil, date: Date, duration: Int) async throws -> [TimeSlot] {
         // Get branch working hours
         guard let branch = try await fetchBranch(id: branchId) else {
             return []
@@ -207,7 +274,19 @@ class FirestoreService {
         }
         
         // Get existing appointments for the date
-        let existingAppointments = try await fetchAppointments(forBranch: branchId, date: date)
+        var existingAppointments: [Appointment] = []
+        do {
+            if let staffId = staffId {
+                // If staff is selected, check only their appointments
+                existingAppointments = try await fetchAppointments(forStaff: staffId, date: date)
+            } else {
+                // If checking general branch availability
+                existingAppointments = try await fetchAppointments(forBranch: branchId, date: date)
+            }
+        } catch {
+            print("⚠️ Permission or network error fetching appointments for availability: \(error.localizedDescription)")
+            // Fallback: Continue without collision detection if restricted, but log it.
+        }
         
         // Generate time slots
         var slots: [TimeSlot] = []
@@ -236,6 +315,8 @@ class FirestoreService {
             let slotEnd = currentSlot.adding(minutes: duration)
             
             // Check if slot conflicts with existing appointments
+            // If specific staff is selected, strict collision check.
+            // If general branch check, simple collision check (this assumes 1-at-a-time for MVP)
             let isAvailable = !existingAppointments.contains { appointment in
                 let appointmentStart = appointment.dateTime
                 let appointmentEnd = appointment.endTime
@@ -367,6 +448,15 @@ class FirestoreService {
         return docRef.documentID
     }
     
+    // MARK: - User (Generic)
+    func fetchUser(_ id: String) async throws -> User? {
+        let document = try await db.collection(AppConstants.Collections.users)
+            .document(id)
+            .getDocument()
+        
+        return try? document.data(as: User.self)
+    }
+
     // MARK: - Customers (Admin)
     func fetchAllCustomers(limit: Int = 100) async throws -> [User] {
         let snapshot = try await db.collection(AppConstants.Collections.users)
@@ -376,6 +466,28 @@ class FirestoreService {
             .getDocuments()
         
         return snapshot.documents.compactMap { try? $0.data(as: User.self) }
+    }
+    
+    func fetchCustomers(forBranch branchId: String) async throws -> [User] {
+        // To find customers for a branch, we look at appointments for that branch
+        let snapshot = try await db.collection(AppConstants.Collections.appointments)
+            .whereField("branchId", isEqualTo: branchId)
+            .getDocuments()
+        
+        let customerIds = Set(snapshot.documents.compactMap { $0.data()["customerId"] as? String })
+        
+        if customerIds.isEmpty { return [] }
+        
+        // Firestore 'in' query is limited to 10 items, but for now we'll fetch them individually or in chunks
+        // for simplicity in this MVP
+        var customers: [User] = []
+        for customerId in customerIds {
+            if let user = try? await fetchUser(customerId) {
+                customers.append(user)
+            }
+        }
+        
+        return customers.sorted { $0.createdAt > $1.createdAt }
     }
     
     func searchCustomers(query: String) async throws -> [User] {
@@ -576,7 +688,33 @@ class FirestoreService {
         }
     }
     
-    func createStylist(_ stylist: Stylist) async throws {
+    func fetchStylists(forBranch branchId: String) async throws -> [Stylist] {
+        let snapshot = try await db.collection("stylists")
+            .whereField("branchId", isEqualTo: branchId)
+            .whereField("isActive", isEqualTo: true)
+            .order(by: "sortOrder")
+            .getDocuments()
+        
+        return snapshot.documents.compactMap { doc -> Stylist? in
+            let data = doc.data()
+            return Stylist(
+                id: doc.documentID,
+                name: data["name"] as? String ?? "",
+                title: data["title"] as? String ?? "",
+                experience: data["experience"] as? String,
+                bio: data["bio"] as? String,
+                profileImageURL: data["profileImageURL"] as? String,
+                specialties: data["specialties"] as? [String] ?? [],
+                workPhotos: data["workPhotos"] as? [String] ?? [],
+                branchId: data["branchId"] as? String,
+                isActive: data["isActive"] as? Bool ?? true,
+                sortOrder: data["sortOrder"] as? Int ?? 0
+            )
+        }
+    }
+    
+    func createStylist(_ stylist: Stylist) async throws -> String {
+        print("📝 Creating stylist: \(stylist.name) for branch: \(stylist.branchId ?? "N/A")")
         let docRef = db.collection("stylists").document()
         let data: [String: Any] = [
             "name": stylist.name,
@@ -591,6 +729,8 @@ class FirestoreService {
             "sortOrder": stylist.sortOrder
         ]
         try await docRef.setData(data)
+        print("✅ Stylist created with ID: \(docRef.documentID)")
+        return docRef.documentID
     }
     
     func updateStylist(_ stylist: Stylist) async throws {
@@ -612,6 +752,30 @@ class FirestoreService {
     
     func deleteStylist(id: String) async throws {
         try await db.collection("stylists").document(id).delete()
+    }
+    
+    // MARK: - Search
+    func searchServices(query: String) async throws -> [Service] {
+        // Client-side filtering for MVP
+        let allServices = try await fetchAllServices()
+        let lowercasedQuery = query.lowercased()
+        
+        return allServices.filter { service in
+            service.name.lowercased().contains(lowercasedQuery) ||
+            service.category.displayName.lowercased().contains(lowercasedQuery)
+        }
+    }
+    
+    func searchBranches(query: String) async throws -> [Branch] {
+        // Client-side filtering for MVP
+        let allBranches = try await fetchAllBranches()
+        let lowercasedQuery = query.lowercased()
+        
+        return allBranches.filter { branch in
+            branch.name.lowercased().contains(lowercasedQuery) ||
+            branch.district.lowercased().contains(lowercasedQuery) ||
+            branch.city.lowercased().contains(lowercasedQuery)
+        }
     }
 }
 

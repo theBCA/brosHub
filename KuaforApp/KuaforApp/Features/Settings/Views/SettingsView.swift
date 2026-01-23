@@ -450,12 +450,19 @@ class AppointmentHistoryViewModel: ObservableObject {
     @Published var appointments: [Appointment] = []
     @Published var isLoading = false
     
+    private let firestoreService: FirestoreServiceProtocol
+    
+    init(firestoreService: FirestoreServiceProtocol = FirestoreService.shared) {
+        self.firestoreService = firestoreService
+    }
+    
     func loadHistory() async {
         isLoading = true
         do {
-            // Get current user ID and fetch their appointments
             if let userId = Auth.auth().currentUser?.uid {
-                appointments = try await FirestoreService.shared.fetchAppointments(forCustomer: userId)
+                appointments = try await firestoreService.fetchAppointments(forCustomer: userId)
+            } else {
+                appointments = []
             }
         } catch {
             print("Error loading appointment history: \(error)")

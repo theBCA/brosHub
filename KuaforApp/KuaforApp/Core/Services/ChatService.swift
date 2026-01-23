@@ -143,10 +143,18 @@ class ChatService: ObservableObject {
     }
     
     // MARK: - Admin Chat Functions
-    func startListeningToConversations() {
+    func startListeningToConversations(branchId: String? = nil) {
         stopListeningToConversations()
         
-        conversationsListener = db.collection(AppConstants.Collections.conversations)
+        let query: Query = {
+            var q = db.collection(AppConstants.Collections.conversations)
+            if let branchId = branchId {
+                return q.whereField("branchId", isEqualTo: branchId)
+            }
+            return q
+        }()
+        
+        conversationsListener = query
             .order(by: "lastMessageAt", descending: true)
             .addSnapshotListener { [weak self] snapshot, error in
                 guard let documents = snapshot?.documents else {
@@ -163,14 +171,22 @@ class ChatService: ObservableObject {
         conversationsListener = nil
     }
     
-    func startListeningToUnreadCount(isAdmin: Bool) {
+    func startListeningToUnreadCount(isAdmin: Bool, branchId: String? = nil) {
         guard let userId = AuthService.shared.authState.currentUser?.id else { return }
         
         stopListeningToUnreadCount()
         
         if isAdmin {
-            // Admin: sum of all unreadCountAdmin
-            unreadListener = db.collection(AppConstants.Collections.conversations)
+            // Admin: sum of all unreadCountAdmin (filtered by branch if provided)
+            let query: Query = {
+                var q = db.collection(AppConstants.Collections.conversations)
+                if let branchId = branchId {
+                    return q.whereField("branchId", isEqualTo: branchId)
+                }
+                return q
+            }()
+            
+            unreadListener = query
                 .addSnapshotListener { [weak self] snapshot, error in
                     guard let documents = snapshot?.documents else { return }
                     

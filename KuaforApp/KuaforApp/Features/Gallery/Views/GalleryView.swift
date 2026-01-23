@@ -237,7 +237,7 @@ class GalleryViewModel: ObservableObject {
         isLoading = true
         
         do {
-            hairStyles = try await firestoreService.fetchHairStyles()
+            hairStyles = try await firestoreService.fetchHairStyles(category: nil, limit: 50)
         } catch {
             self.error = error.localizedDescription
         }

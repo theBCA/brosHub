@@ -97,7 +97,10 @@ struct MainTabView: View {
     
     private func startChatListening() {
         if authViewModel.isAuthenticated {
-            chatService.startListeningToUnreadCount(isAdmin: authViewModel.isAdmin)
+            chatService.startListeningToUnreadCount(
+                isAdmin: authViewModel.isAdmin,
+                branchId: authViewModel.currentUser?.branchId
+            )
         }
     }
 }
@@ -144,26 +147,26 @@ struct AdminTabView: View {
                 }
                 .tag(AdminTab.dashboard)
             
-            AdminAppointmentsView()
+            AdminAppointmentsView(branchId: authViewModel.currentUser?.branchId)
                 .tabItem {
                     Label(AdminTab.appointments.title, systemImage: AdminTab.appointments.icon)
                 }
                 .tag(AdminTab.appointments)
             
-            AdminCustomersView()
+            AdminCustomersView(branchId: authViewModel.currentUser?.branchId)
                 .tabItem {
                     Label(AdminTab.customers.title, systemImage: AdminTab.customers.icon)
                 }
                 .tag(AdminTab.customers)
             
-            AdminChatListView()
+            AdminChatListView(branchId: authViewModel.currentUser?.branchId)
                 .tabItem {
                     Label(AdminTab.chat.title, systemImage: AdminTab.chat.icon)
                 }
                 .tag(AdminTab.chat)
                 .badge(chatService.unreadCount > 0 ? chatService.unreadCount : 0)
             
-            AdminContentView()
+            AdminContentView(branchId: authViewModel.currentUser?.branchId)
                 .tabItem {
                     Label(AdminTab.content.title, systemImage: AdminTab.content.icon)
                 }
@@ -172,7 +175,10 @@ struct AdminTabView: View {
         .tint(.appGold)
         .onAppear {
             setupTabBarAppearance()
-            chatService.startListeningToUnreadCount(isAdmin: true)
+            chatService.startListeningToUnreadCount(
+                isAdmin: true,
+                branchId: authViewModel.currentUser?.branchId
+            )
         }
     }
     

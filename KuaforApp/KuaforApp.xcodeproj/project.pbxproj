@@ -3,10 +3,12 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DA38398E2F23942000BEACB6 /* Stylist.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA38398D2F23942000BEACB6 /* Stylist.swift */; };
+		DA3839922F2394AE00BEACB6 /* StaffDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA38398F2F2394AE00BEACB6 /* StaffDashboardView.swift */; };
 		DA60ED002EF5CA3E00DBB5D9 /* FirebaseAI in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECE92EF5A31200DBB5D9 /* FirebaseAI */; };
 		DA60ED012EF5CA3E00DBB5D9 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECEA2EF5A31200DBB5D9 /* FirebaseAnalytics */; };
 		DA60ED022EF5CA3E00DBB5D9 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECEB2EF5A31200DBB5D9 /* FirebaseAuth */; };
@@ -18,6 +20,9 @@
 		DA60ED082EF5CA3E00DBB5D9 /* FirebaseInAppMessaging-Beta in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECF12EF5A31200DBB5D9 /* FirebaseInAppMessaging-Beta */; };
 		DA60ED092EF5CA3E00DBB5D9 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECF22EF5A31200DBB5D9 /* FirebaseMessaging */; };
 		DA60ED0A2EF5CA3E00DBB5D9 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = DA60ECF32EF5A31200DBB5D9 /* FirebaseStorage */; };
+		DA79A6D22F23D57600F5DBAF /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000014 /* Constants.swift */; };
+		DAF9C19D2F23A541003483C1 /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAF9C1982F23A541003483C1 /* SearchViewModel.swift */; };
+		DAF9C19E2F23A541003483C1 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAF9C19A2F23A541003483C1 /* SearchView.swift */; };
 		F1000001 /* KuaforApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000001 /* KuaforApp.swift */; };
 		F1000002 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000002 /* AppDelegate.swift */; };
 		F1000003 /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000003 /* User.swift */; };
@@ -67,7 +72,30 @@
 		F1000047 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2000050 /* OnboardingView.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		DABC67CA2F23BB7B00B4E1E7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E1000030 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E1000010;
+			remoteInfo = KuaforApp;
+		};
+		DABC67D92F23BBA500B4E1E7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E1000030 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E1000010;
+			remoteInfo = KuaforApp;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		DA38398D2F23942000BEACB6 /* Stylist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stylist.swift; sourceTree = "<group>"; };
+		DA38398F2F2394AE00BEACB6 /* StaffDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StaffDashboardView.swift; sourceTree = "<group>"; };
+		DABC67C42F23BB7A00B4E1E7 /* KuaforAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KuaforAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DABC67D52F23BBA500B4E1E7 /* KuaforAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KuaforAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DAF9C1982F23A541003483C1 /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
+		DAF9C19A2F23A541003483C1 /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
 		E1000001 /* KuaforApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KuaforApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F2000001 /* KuaforApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KuaforApp.swift; sourceTree = "<group>"; };
 		F2000002 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -121,7 +149,26 @@
 		F2000050 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		DABC67C52F23BB7B00B4E1E7 /* KuaforAppUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = KuaforAppUITests; sourceTree = "<group>"; };
+		DABC67D62F23BBA500B4E1E7 /* KuaforAppTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = KuaforAppTests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
+		DABC67C12F23BB7A00B4E1E7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DABC67D22F23BBA500B4E1E7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		E1000002 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -143,10 +190,53 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		DA3839902F2394AE00BEACB6 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				DA38398F2F2394AE00BEACB6 /* StaffDashboardView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DA3839912F2394AE00BEACB6 /* Staff */ = {
+			isa = PBXGroup;
+			children = (
+				DA3839902F2394AE00BEACB6 /* Views */,
+			);
+			path = Staff;
+			sourceTree = "<group>";
+		};
+		DAF9C1992F23A541003483C1 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				DAF9C1982F23A541003483C1 /* SearchViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		DAF9C19B2F23A541003483C1 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				DAF9C19A2F23A541003483C1 /* SearchView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DAF9C19C2F23A541003483C1 /* Search */ = {
+			isa = PBXGroup;
+			children = (
+				DAF9C1992F23A541003483C1 /* ViewModels */,
+				DAF9C19B2F23A541003483C1 /* Views */,
+			);
+			path = Search;
+			sourceTree = "<group>";
+		};
 		E1000003 = {
 			isa = PBXGroup;
 			children = (
 				E1000004 /* KuaforApp */,
+				DABC67C52F23BB7B00B4E1E7 /* KuaforAppUITests */,
+				DABC67D62F23BBA500B4E1E7 /* KuaforAppTests */,
 				E1000005 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -171,6 +261,8 @@
 			isa = PBXGroup;
 			children = (
 				E1000001 /* KuaforApp.app */,
+				DABC67C42F23BB7A00B4E1E7 /* KuaforAppUITests.xctest */,
+				DABC67D52F23BBA500B4E1E7 /* KuaforAppTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -198,6 +290,8 @@
 		G1000003 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				DAF9C19C2F23A541003483C1 /* Search */,
+				DA3839912F2394AE00BEACB6 /* Staff */,
 				G1000009 /* Auth */,
 				G1000010 /* Home */,
 				G1000011 /* Branches */,
@@ -235,6 +329,7 @@
 		G1000006 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				DA38398D2F23942000BEACB6 /* Stylist.swift */,
 				F2000003 /* User.swift */,
 				F2000004 /* Branch.swift */,
 				F2000005 /* Service.swift */,
@@ -531,6 +626,52 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		DABC67C32F23BB7A00B4E1E7 /* KuaforAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DABC67CE2F23BB7B00B4E1E7 /* Build configuration list for PBXNativeTarget "KuaforAppUITests" */;
+			buildPhases = (
+				DABC67C02F23BB7A00B4E1E7 /* Sources */,
+				DABC67C12F23BB7A00B4E1E7 /* Frameworks */,
+				DABC67C22F23BB7A00B4E1E7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DABC67CB2F23BB7B00B4E1E7 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DABC67C52F23BB7B00B4E1E7 /* KuaforAppUITests */,
+			);
+			name = KuaforAppUITests;
+			packageProductDependencies = (
+			);
+			productName = KuaforAppUITests;
+			productReference = DABC67C42F23BB7A00B4E1E7 /* KuaforAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		DABC67D42F23BBA500B4E1E7 /* KuaforAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DABC67DB2F23BBA500B4E1E7 /* Build configuration list for PBXNativeTarget "KuaforAppTests" */;
+			buildPhases = (
+				DABC67D12F23BBA500B4E1E7 /* Sources */,
+				DABC67D22F23BBA500B4E1E7 /* Frameworks */,
+				DABC67D32F23BBA500B4E1E7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DABC67DA2F23BBA500B4E1E7 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DABC67D62F23BBA500B4E1E7 /* KuaforAppTests */,
+			);
+			name = KuaforAppTests;
+			packageProductDependencies = (
+			);
+			productName = KuaforAppTests;
+			productReference = DABC67D52F23BBA500B4E1E7 /* KuaforAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		E1000010 /* KuaforApp */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = E1000020 /* Build configuration list for PBXNativeTarget "KuaforApp" */;
@@ -568,9 +709,17 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1500;
+				LastSwiftUpdateCheck = 2620;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					DABC67C32F23BB7A00B4E1E7 = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = E1000010;
+					};
+					DABC67D42F23BBA500B4E1E7 = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = E1000010;
+					};
 					E1000010 = {
 						CreatedOnToolsVersion = 15.0;
 					};
@@ -594,11 +743,27 @@
 			projectRoot = "";
 			targets = (
 				E1000010 /* KuaforApp */,
+				DABC67C32F23BB7A00B4E1E7 /* KuaforAppUITests */,
+				DABC67D42F23BBA500B4E1E7 /* KuaforAppTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		DABC67C22F23BB7A00B4E1E7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DABC67D32F23BBA500B4E1E7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		E1000012 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -611,6 +776,21 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		DABC67C02F23BB7A00B4E1E7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DABC67D12F23BBA500B4E1E7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA79A6D22F23D57600F5DBAF /* Constants.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		E1000011 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -645,6 +825,8 @@
 				F1000028 /* ProfileView.swift in Sources */,
 				F1000029 /* AdminDashboardView.swift in Sources */,
 				F1000030 /* AdminAppointmentsView.swift in Sources */,
+				DAF9C19D2F23A541003483C1 /* SearchViewModel.swift in Sources */,
+				DAF9C19E2F23A541003483C1 /* SearchView.swift in Sources */,
 				F1000031 /* AdminCustomersView.swift in Sources */,
 				F1000032 /* AdminChatListView.swift in Sources */,
 				F1000033 /* AdminContentView.swift in Sources */,
@@ -657,6 +839,8 @@
 				F1000042 /* AdminBranchesView.swift in Sources */,
 				F1000043 /* AdminServicesView.swift in Sources */,
 				F1000044 /* AdminGalleryView.swift in Sources */,
+				DA3839922F2394AE00BEACB6 /* StaffDashboardView.swift in Sources */,
+				DA38398E2F23942000BEACB6 /* Stylist.swift in Sources */,
 				F1000045 /* SettingsView.swift in Sources */,
 				F1000046 /* AdminAnnouncementsView.swift in Sources */,
 				F1000047 /* OnboardingView.swift in Sources */,
@@ -665,7 +849,122 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		DABC67CB2F23BB7B00B4E1E7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E1000010 /* KuaforApp */;
+			targetProxy = DABC67CA2F23BB7B00B4E1E7 /* PBXContainerItemProxy */;
+		};
+		DABC67DA2F23BBA500B4E1E7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E1000010 /* KuaforApp */;
+			targetProxy = DABC67D92F23BBA500B4E1E7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		DABC67CC2F23BB7B00B4E1E7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GQYVQY42PQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com..KuaforAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = KuaforApp;
+			};
+			name = Debug;
+		};
+		DABC67CD2F23BB7B00B4E1E7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T32BWRK46Q;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com..KuaforAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = KuaforApp;
+			};
+			name = Release;
+		};
+		DABC67DC2F23BBA500B4E1E7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GQYVQY42PQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bro's Hub";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Camera access is needed to take profile photos.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "We need your location to show nearby branches and provide directions.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Photo library access is needed to select profile photos.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com..KuaforAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KuaforApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/KuaforApp";
+			};
+			name = Debug;
+		};
+		DABC67DD2F23BBA500B4E1E7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T32BWRK46Q;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bro's Hub";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Camera access is needed to take profile photos.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "We need your location to show nearby branches and provide directions.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Photo library access is needed to select profile photos.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bca.KuaforAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KuaforApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/KuaforApp";
+			};
+			name = Release;
+		};
 		E1000050 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -795,12 +1094,12 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = KuaforApp/KuaforAppRelease.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = T32BWRK46Q;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -830,6 +1129,7 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.bca.kuafor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -846,6 +1146,24 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		DABC67CE2F23BB7B00B4E1E7 /* Build configuration list for PBXNativeTarget "KuaforAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DABC67CC2F23BB7B00B4E1E7 /* Debug */,
+				DABC67CD2F23BB7B00B4E1E7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DABC67DB2F23BBA500B4E1E7 /* Build configuration list for PBXNativeTarget "KuaforAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DABC67DC2F23BBA500B4E1E7 /* Debug */,
+				DABC67DD2F23BBA500B4E1E7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		E1000020 /* Build configuration list for PBXNativeTarget "KuaforApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

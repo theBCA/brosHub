@@ -3,9 +3,13 @@ import FirebaseFirestore
 
 // MARK: - Admin Announcements View
 struct AdminAnnouncementsView: View {
-    @StateObject private var viewModel = AdminAnnouncementsViewModel()
+    @StateObject private var viewModel: AdminAnnouncementsViewModel
     @State private var showingAddAnnouncement = false
     @State private var selectedAnnouncement: Announcement?
+    
+    init(branchId: String? = nil) {
+        _viewModel = StateObject(wrappedValue: AdminAnnouncementsViewModel(branchId: branchId))
+    }
     
     var body: some View {
         NavigationStack {
@@ -442,7 +446,6 @@ struct TypeSelectionCard: View {
     }
 }
 
-// MARK: - Admin Announcements ViewModel
 @MainActor
 class AdminAnnouncementsViewModel: ObservableObject {
     @Published var announcements: [Announcement] = []
@@ -450,11 +453,24 @@ class AdminAnnouncementsViewModel: ObservableObject {
     @Published var error: String?
     
     private let db = Firestore.firestore()
+    let branchId: String?
+    
+    init(branchId: String? = nil) {
+        self.branchId = branchId
+    }
     
     func loadAnnouncements() async {
         isLoading = true
         do {
-            let snapshot = try await db.collection("announcements")
+            let query: Query = {
+                var q = db.collection("announcements")
+                if let branchId = branchId {
+                    return q.whereField("branchId", isEqualTo: branchId)
+                }
+                return q
+            }()
+            
+            let snapshot = try await query
                 .order(by: "createdAt", descending: true)
                 .getDocuments()
             
@@ -470,6 +486,10 @@ class AdminAnnouncementsViewModel: ObservableObject {
             let docRef = db.collection("announcements").document()
             var newAnnouncement = announcement
             newAnnouncement.id = docRef.documentID
+            // Set branchId if in a branch context
+            if let branchId = branchId {
+                newAnnouncement.branchId = branchId
+            }
             try docRef.setData(from: newAnnouncement)
             await loadAnnouncements()
         } catch {

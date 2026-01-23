@@ -3,9 +3,13 @@ import PhotosUI
 
 // MARK: - Admin Team View
 struct AdminTeamView: View {
-    @StateObject private var viewModel = AdminTeamViewModel()
+    @StateObject private var viewModel: AdminTeamViewModel
     @State private var showingAddStylist = false
     @State private var selectedStylist: Stylist?
+    
+    init(branchId: String? = nil) {
+        _viewModel = StateObject(wrappedValue: AdminTeamViewModel(branchId: branchId))
+    }
     
     var body: some View {
         NavigationStack {
@@ -526,7 +530,7 @@ struct AddEditStylistView: View {
                 profileImageURL: finalProfileURL,
                 specialties: specialties,
                 workPhotos: workPhotos,
-                branchId: nil,
+                branchId: existingStylist?.branchId ?? viewModel.branchId, // Use existing or inherited branchId
                 isActive: isActive,
                 sortOrder: existingStylist?.sortOrder ?? viewModel.stylists.count
             )
@@ -572,10 +576,22 @@ class AdminTeamViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var error: String?
     
+    private let firestoreService: FirestoreServiceProtocol
+    let branchId: String?
+    
+    init(branchId: String? = nil, firestoreService: FirestoreServiceProtocol = FirestoreService.shared) {
+        self.branchId = branchId
+        self.firestoreService = firestoreService
+    }
+    
     func loadStylists() async {
         isLoading = true
         do {
-            stylists = try await FirestoreService.shared.fetchStylists()
+            if let branchId = branchId {
+                stylists = try await firestoreService.fetchStylists(forBranch: branchId)
+            } else {
+                stylists = try await firestoreService.fetchStylists()
+            }
         } catch {
             self.error = error.localizedDescription
         }
@@ -583,17 +599,29 @@ class AdminTeamViewModel: ObservableObject {
     }
     
     func addStylist(_ stylist: Stylist) async {
+        var newStylist = stylist
+        // If we are in a branch context, force the branchId
+        if let branchId = branchId {
+            newStylist.branchId = branchId
+        }
+        
         do {
-            try await FirestoreService.shared.createStylist(stylist)
-            await loadStylists()
+            let id = try await firestoreService.createStylist(newStylist)
+            
+            // Optimistic update
+            var createdStylist = newStylist
+            createdStylist.id = id
+            self.stylists.append(createdStylist)
+            self.stylists.sort { $0.sortOrder < $1.sortOrder }
         } catch {
             self.error = error.localizedDescription
+            await loadStylists() // Revert/Reload on error
         }
     }
     
     func updateStylist(_ stylist: Stylist) async {
         do {
-            try await FirestoreService.shared.updateStylist(stylist)
+            try await firestoreService.updateStylist(stylist)
             await loadStylists()
         } catch {
             self.error = error.localizedDescription
@@ -603,7 +631,7 @@ class AdminTeamViewModel: ObservableObject {
     func deleteStylist(_ stylist: Stylist) async {
         guard let id = stylist.id else { return }
         do {
-            try await FirestoreService.shared.deleteStylist(id: id)
+            try await firestoreService.deleteStylist(id: id)
             await loadStylists()
         } catch {
             self.error = error.localizedDescription

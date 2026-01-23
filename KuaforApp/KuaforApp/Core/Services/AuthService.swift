@@ -68,10 +68,27 @@ enum AuthError: LocalizedError {
     }
 }
 
+// MARK: - Auth Service Protocol
+@MainActor protocol AuthServiceProtocol: AnyObject {
+    var authState: AuthState { get }
+    var authStatePublisher: Published<AuthState>.Publisher { get }
+    func sendVerificationCode(to phoneNumber: String) async throws
+    func verifyCode(_ code: String) async throws -> User
+    func signInWithApple(credential: ASAuthorizationAppleIDCredential, nonce: String) async throws -> User
+    func signIn(email: String, password: String) async throws -> User
+    func signUp(email: String, password: String, name: String) async throws -> User
+    func sendPasswordReset(to email: String) async throws
+    func signOut() throws
+    func updateUserProfile(name: String) async throws
+    func deleteAccount() async throws
+}
+
 // MARK: - Auth Service
 @MainActor
-class AuthService: ObservableObject {
+class AuthService: ObservableObject, AuthServiceProtocol {
     static let shared = AuthService()
+    
+    var authStatePublisher: Published<AuthState>.Publisher { $authState }
     
     @Published private(set) var authState: AuthState = .loading
     @Published private(set) var verificationId: String?
@@ -100,23 +117,41 @@ class AuthService: ObservableObject {
     }
     
     private func fetchUserData(uid: String) async {
-        do {
-            let document = try await db.collection(AppConstants.Collections.users).document(uid).getDocument()
-            
-            if let user = try? document.data(as: User.self) {
-                authState = .authenticated(user)
+        var retryCount = 0
+        let maxRetries = 3
+        
+        while retryCount < maxRetries {
+            do {
+                let document = try await db.collection(AppConstants.Collections.users).document(uid).getDocument()
                 
-                // Update last login time
-                try? await db.collection(AppConstants.Collections.users).document(uid).updateData([
-                    "lastLoginAt": FieldValue.serverTimestamp()
-                ])
-            } else {
-                // User document doesn't exist, sign out
-                try? auth.signOut()
-                authState = .guest
+                if let user = try? document.data(as: User.self) {
+                    authState = .authenticated(user)
+                    
+                    // Update last login time
+                    try? await db.collection(AppConstants.Collections.users).document(uid).updateData([
+                        "lastLoginAt": FieldValue.serverTimestamp()
+                    ])
+                    return
+                } else {
+                    // If it's the first time, document might not be there yet
+                    print("⚠️ User document not found for \(uid), retry \(retryCount + 1)...")
+                    try await Task.sleep(nanoseconds: 1_000_000_000) // Wait 1s
+                    retryCount += 1
+                }
+            } catch {
+                print("Error fetching user data: \(error)")
+                retryCount += 1
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
             }
-        } catch {
-            print("Error fetching user data: \(error)")
+        }
+        
+        // Final attempt failed
+        if case .loading = authState {
+            // Only sign out if we were in loading state, to avoid signing out a user who just signed up
+            // but the doc creation is still in progress.
+            // Actually, if we reach here and it's NOT authenticated, we should probably be cautious.
+            print("❌ Failed to fetch user data after retries. Signing out.")
+            try? auth.signOut()
             authState = .guest
         }
     }
@@ -201,6 +236,10 @@ class AuthService: ObservableObject {
         
         do {
             let result = try await auth.createUser(withEmail: email, password: password)
+            
+            // Send email verification
+            try? await result.user.sendEmailVerification()
+            
             let user = try await createOrGetUser(from: result.user, name: name, email: email)
             authState = .authenticated(user)
             return user

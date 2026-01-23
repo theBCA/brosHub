@@ -3,7 +3,7 @@ import FirebaseCore
 import FirebaseAuth
 
 @main
-struct KuaforApp: App {
+internal struct KuaforApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @StateObject private var authViewModel = AuthViewModel()
     
@@ -92,9 +92,11 @@ struct ContentView: View {
                 case .guest:
                     MainTabView()
                 case .authenticated:
-                    // Show admin view for admins, customer view for others
+                    // Show admin view for admins, staff view for staff, customer view for others
                     if authViewModel.isAdmin {
                         AdminTabView()
+                    } else if authViewModel.isStaff {
+                        StaffDashboardView()
                     } else {
                         MainTabView()
                     }

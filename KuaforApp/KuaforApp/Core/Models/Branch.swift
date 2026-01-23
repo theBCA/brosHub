@@ -17,6 +17,12 @@ struct Branch: Identifiable, Codable, Equatable {
     var isActive: Bool
     var createdAt: Date
     
+    // Personalization & Rich Profile
+    var galleryURLs: [String] = []
+    var description: String?
+    var socialMediaLinks: [String: String]? // e.g. ["instagram": "url", "website": "url"]
+    var websiteURL: String?
+    
     // Computed properties
     var coordinate: CLLocationCoordinate2D {
         CLLocationCoordinate2D(
@@ -117,6 +123,49 @@ struct Branch: Identifiable, Codable, Equatable {
         self.workingHours = workingHours
         self.isActive = isActive
         self.createdAt = createdAt
+        
+        // New fields
+        self.galleryURLs = []
+        self.description = nil
+        self.socialMediaLinks = nil
+        self.websiteURL = nil
+    }
+    
+    // Extended Init
+    init(
+        id: String? = nil,
+        name: String,
+        address: String,
+        city: String,
+        district: String,
+        phone: String,
+        email: String? = nil,
+        location: GeoPoint,
+        imageURL: String? = nil,
+        workingHours: [WorkingHour] = [],
+        isActive: Bool = true,
+        createdAt: Date = Date(),
+        galleryURLs: [String] = [],
+        description: String? = nil,
+        socialMediaLinks: [String: String]? = nil,
+        websiteURL: String? = nil
+    ) {
+        self.id = id
+        self.name = name
+        self.address = address
+        self.city = city
+        self.district = district
+        self.phone = phone
+        self.email = email
+        self.location = location
+        self.imageURL = imageURL
+        self.workingHours = workingHours
+        self.isActive = isActive
+        self.createdAt = createdAt
+        self.galleryURLs = galleryURLs
+        self.description = description
+        self.socialMediaLinks = socialMediaLinks
+        self.websiteURL = websiteURL
     }
 }
 
@@ -142,7 +191,13 @@ extension Branch {
             WorkingHour(dayOfWeek: 7, openTime: "09:00", closeTime: "18:00", isOpen: true),
         ],
         isActive: true,
-        createdAt: Date()
+        createdAt: Date(),
+        galleryURLs: [
+            "https://picsum.photos/seed/salon1/600/400",
+            "https://picsum.photos/seed/salon2/600/400",
+            "https://picsum.photos/seed/salon3/600/400"
+        ],
+        description: "İstanbul'un kalbinde, modern ve şık tasarımıyla hizmetinizdeyiz. Profesyonel ekibimizle saç kesimi, boya ve bakım işlemlerinde en son trendleri takip ediyoruz. Konforunuz ve memnuniyetiniz bizim için önceliktir."
     )
     
     static let mockList = [

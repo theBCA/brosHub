@@ -298,7 +298,7 @@ class ArticlesViewModel: ObservableObject {
         isLoading = true
         
         do {
-            articles = try await firestoreService.fetchArticles()
+            articles = try await firestoreService.fetchArticles(limit: 20)
         } catch {
             print("Error loading articles: \(error)")
         }

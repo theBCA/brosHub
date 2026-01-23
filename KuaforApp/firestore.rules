@@ -1,0 +1,108 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && getUserData().role == 'admin';
+    }
+    
+    function isStaff() {
+      return isAuthenticated() && getUserData().role == 'staff';
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function getBranchId() {
+      return getUserData().branchId;
+    }
+    
+    function isBranchScoped() {
+      return isAdmin() && getBranchId() != null;
+    }
+    
+    function isGlobalAdmin() {
+      return isAdmin() && getBranchId() == null;
+    }
+
+    // Rules for User Profiles
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isGlobalAdmin() || isOwner(userId);
+    }
+
+    // Rules for Branches
+    match /branches/{branchId} {
+      allow read: if true; // Public can see branches
+      allow write: if isGlobalAdmin();
+    }
+
+    // Rules for Services
+    match /services/{serviceId} {
+      allow read: if true; 
+      allow write: if isGlobalAdmin() || (isBranchScoped() && request.resource.data.branchId == getBranchId());
+    }
+
+    // Rules for Stylists (Team Management)
+    match /stylists/{stylistId} {
+      allow read: if true;
+      allow write: if isGlobalAdmin() || (isBranchScoped() && request.resource.data.branchId == getBranchId());
+    }
+
+    // Rules for Appointments
+    match /appointments/{appointmentId} {
+      allow read: if isGlobalAdmin() || 
+                  (isBranchScoped() && resource.data.branchId == getBranchId()) ||
+                  (isStaff() && resource.data.staffId == request.auth.uid) ||
+                  (isAuthenticated() && resource.data.customerId == request.auth.uid);
+                  
+      allow create: if isAuthenticated(); // Customers can book
+      
+      allow update, delete: if isGlobalAdmin() || 
+                            (isBranchScoped() && resource.data.branchId == getBranchId()) ||
+                            (isStaff() && resource.data.staffId == request.auth.uid) ||
+                            (isAuthenticated() && resource.data.customerId == request.auth.uid);
+    }
+
+    // Rules for Chat Messages
+    match /chat_messages/{messageId} {
+      allow read, write: if isAuthenticated() && (
+        isGlobalAdmin() || 
+        // Logic for branching chat would need conversation scoping
+        true // Simplified for MVP, ideally scope via conversation access
+      );
+    }
+
+    // Rules for Conversations
+    match /conversations/{conversationId} {
+      allow read: if isAuthenticated() && (
+        isGlobalAdmin() || 
+        (isBranchScoped() && resource.data.branchId == getBranchId()) ||
+        isOwner(resource.data.customerId)
+      );
+      allow write: if isAuthenticated();
+    }
+
+    // Rules for Gallery (HairStyles)
+    match /hairstyles/{styleId} {
+      allow read: if true;
+      allow write: if isGlobalAdmin() || (isBranchScoped() && request.resource.data.branchId == getBranchId());
+    }
+
+    // Rules for Announcements
+    match /announcements/{announcementId} {
+      allow read: if true;
+      allow write: if isGlobalAdmin() || (isBranchScoped() && request.resource.data.branchId == getBranchId());
+    }
+  }
+}

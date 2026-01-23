@@ -297,7 +297,7 @@ class VideosViewModel: ObservableObject {
         isLoading = true
         
         do {
-            videos = try await firestoreService.fetchVideos()
+            videos = try await firestoreService.fetchVideos(limit: 20)
         } catch {
             print("Error loading videos: \(error)")
         }

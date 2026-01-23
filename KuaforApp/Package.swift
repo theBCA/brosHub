@@ -25,6 +25,10 @@ let package = Package(
                 .product(name: "FirebaseMessaging", package: "firebase-ios-sdk"),
             ]
         ),
+        .testTarget(
+            name: "KuaforAppTests",
+            dependencies: ["KuaforApp"]
+        ),
     ]
 )
 

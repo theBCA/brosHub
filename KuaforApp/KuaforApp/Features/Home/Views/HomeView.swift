@@ -414,21 +414,7 @@ class HomeViewModel: ObservableObject {
     }
 }
 
-// MARK: - Search View (Placeholder)
-struct SearchView: View {
-    @State private var searchText = ""
-    
-    var body: some View {
-        VStack {
-            Text("Arama")
-                .font(.appHeadline())
-                .foregroundColor(.appTextPrimary)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.appBackground)
-        .navigationTitle("Ara")
-    }
-}
+
 
 // MARK: - Preview
 #Preview {

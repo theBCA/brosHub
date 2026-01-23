@@ -2,9 +2,13 @@ import SwiftUI
 
 // MARK: - Admin Services View
 struct AdminServicesView: View {
-    @StateObject private var viewModel = AdminServicesViewModel()
+    @StateObject private var viewModel: AdminServicesViewModel
     @State private var showingAddService = false
     @State private var selectedService: Service?
+    
+    init(branchId: String? = nil) {
+        _viewModel = StateObject(wrappedValue: AdminServicesViewModel(branchId: branchId))
+    }
     
     var body: some View {
         NavigationStack {
@@ -375,6 +379,7 @@ struct AddEditServiceView: View {
                 durationMinutes: durationMinutes,
                 priceInCents: Int(price * 100),
                 imageURL: existingService?.imageURL,
+                branchId: existingService?.branchId ?? viewModel.branchId,
                 isActive: isActive,
                 sortOrder: sortOrder
             )
@@ -407,10 +412,22 @@ class AdminServicesViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var error: String?
     
+    private let firestoreService: FirestoreServiceProtocol
+    let branchId: String?
+    
+    init(branchId: String? = nil, firestoreService: FirestoreServiceProtocol = FirestoreService.shared) {
+        self.branchId = branchId
+        self.firestoreService = firestoreService
+    }
+    
     func loadServices() async {
         isLoading = true
         do {
-            services = try await FirestoreService.shared.fetchAllServices()
+            if let branchId = branchId {
+                services = try await firestoreService.fetchServices(forBranch: branchId)
+            } else {
+                services = try await firestoreService.fetchAllServices()
+            }
         } catch {
             self.error = error.localizedDescription
         }
@@ -418,8 +435,14 @@ class AdminServicesViewModel: ObservableObject {
     }
     
     func addService(_ service: Service) async {
+        var newService = service
+        // Force branchId if in a branch context
+        if let branchId = branchId {
+            newService.branchId = branchId
+        }
+        
         do {
-            try await FirestoreService.shared.createService(service)
+            try await FirestoreService.shared.createService(newService)
             await loadServices()
         } catch {
             self.error = error.localizedDescription

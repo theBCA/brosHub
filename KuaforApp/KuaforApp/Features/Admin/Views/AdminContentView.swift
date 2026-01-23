@@ -2,7 +2,12 @@ import SwiftUI
 
 // MARK: - Admin Content View
 struct AdminContentView: View {
+    let branchId: String?
     @State private var selectedTab: ContentTab = .articles
+    
+    init(branchId: String? = nil) {
+        self.branchId = branchId
+    }
     
     enum ContentTab: String, CaseIterable {
         case articles = "Makaleler"
@@ -24,10 +29,10 @@ struct AdminContentView: View {
                     AdminArticlesTab()
                         .tag(ContentTab.articles)
                     
-                    AdminGalleryTab()
+                    AdminGalleryTab(branchId: branchId)
                         .tag(ContentTab.gallery)
                     
-                    AdminAnnouncementsTab()
+                    AdminAnnouncementsTab(branchId: branchId)
                         .tag(ContentTab.announcements)
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
@@ -134,8 +139,12 @@ struct AdminArticlesTab: View {
 
 // MARK: - Admin Gallery Tab
 struct AdminGalleryTab: View {
-    @StateObject private var viewModel = AdminGalleryViewModel()
+    @StateObject private var viewModel: AdminGalleryViewModel
     @State private var showAddSheet = false
+    
+    init(branchId: String? = nil) {
+        _viewModel = StateObject(wrappedValue: AdminGalleryViewModel(branchId: branchId))
+    }
     
     var body: some View {
         ZStack {
@@ -197,8 +206,12 @@ struct AdminGalleryTab: View {
 
 // MARK: - Admin Announcements Tab
 struct AdminAnnouncementsTab: View {
-    @StateObject private var viewModel = AdminAnnouncementsViewModel()
+    @StateObject private var viewModel: AdminAnnouncementsViewModel
     @State private var showAddSheet = false
+    
+    init(branchId: String? = nil) {
+        _viewModel = StateObject(wrappedValue: AdminAnnouncementsViewModel(branchId: branchId))
+    }
     
     var body: some View {
         ZStack {

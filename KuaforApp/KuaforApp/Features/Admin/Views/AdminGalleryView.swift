@@ -6,8 +6,11 @@ struct AdminGalleryView: View {
     @StateObject private var imageUploader = ImageUploadService.shared
     @State private var showingImagePicker = false
     @State private var selectedImage: UIImage?
-    @State private var selectedHairStyle: HairStyle?
     @State private var showingAddSheet = false
+    @State private var selectedHairStyle: HairStyle?
+    init(branchId: String? = nil) {
+        _viewModel = StateObject(wrappedValue: AdminGalleryViewModel(branchId: branchId))
+    }
     
     var body: some View {
         NavigationStack {
@@ -491,7 +494,6 @@ struct EditHairStyleView: View {
     }
 }
 
-// MARK: - Admin Gallery ViewModel
 @MainActor
 class AdminGalleryViewModel: ObservableObject {
     @Published var hairStyles: [HairStyle] = []
@@ -499,11 +501,24 @@ class AdminGalleryViewModel: ObservableObject {
     @Published var error: String?
     
     private let db = Firestore.firestore()
+    let branchId: String?
+    
+    init(branchId: String? = nil) {
+        self.branchId = branchId
+    }
     
     func loadHairStyles() async {
         isLoading = true
         do {
-            let snapshot = try await db.collection("hairStyles").getDocuments()
+            let query: Query = {
+                if let branchId = branchId {
+                    return db.collection("hairStyles").whereField("branchId", isEqualTo: branchId)
+                } else {
+                    return db.collection("hairStyles")
+                }
+            }()
+            
+            let snapshot = try await query.getDocuments()
             hairStyles = snapshot.documents.compactMap { try? $0.data(as: HairStyle.self) }
                 .sorted { $0.sortOrder < $1.sortOrder }
         } catch {
@@ -517,10 +532,18 @@ class AdminGalleryViewModel: ObservableObject {
             let docRef = db.collection("hairStyles").document()
             var newHairStyle = hairStyle
             newHairStyle.id = docRef.documentID
+            // Set branchId if in a branch context
+            if let branchId = branchId {
+                newHairStyle.branchId = branchId
+            }
             try docRef.setData(from: newHairStyle)
-            await loadHairStyles()
+            
+            // Optimistic update
+            self.hairStyles.append(newHairStyle)
+            self.hairStyles.sort { $0.sortOrder < $1.sortOrder }
         } catch {
             self.error = error.localizedDescription
+            await loadHairStyles() // Revert/Reload on error
         }
     }
     

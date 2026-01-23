@@ -544,6 +544,7 @@ struct RescheduleView: View {
         do {
             availableSlots = try await firestoreService.fetchAvailableTimeSlots(
                 branchId: appointment.branchId,
+                staffId: appointment.staffId,
                 date: selectedDate,
                 duration: appointment.totalDurationMinutes
             )
@@ -623,7 +624,8 @@ class AppointmentDetailViewModel: ObservableObject {
         do {
             try await firestoreService.updateAppointmentStatus(
                 appointmentId: appointmentId,
-                status: .cancelled
+                status: .cancelled,
+                cancelReason: nil
             )
             
             // Cancel local reminders

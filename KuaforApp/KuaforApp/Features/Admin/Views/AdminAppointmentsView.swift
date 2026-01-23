@@ -2,8 +2,12 @@ import SwiftUI
 
 // MARK: - Admin Appointments View
 struct AdminAppointmentsView: View {
-    @StateObject private var viewModel = AdminAppointmentsViewModel()
+    @StateObject private var viewModel: AdminAppointmentsViewModel
     @State private var selectedDate = Date()
+    
+    init(branchId: String? = nil) {
+        _viewModel = StateObject(wrappedValue: AdminAppointmentsViewModel(branchId: branchId))
+    }
     
     var body: some View {
         ZStack {
@@ -382,13 +386,23 @@ class AdminAppointmentsViewModel: ObservableObject {
     @Published var appointments: [Appointment] = []
     @Published var isLoading = false
     
-    private let firestoreService = FirestoreService.shared
+    private let firestoreService: FirestoreServiceProtocol
+    let branchId: String?
+    
+    init(branchId: String? = nil, firestoreService: FirestoreServiceProtocol = FirestoreService.shared) {
+        self.branchId = branchId
+        self.firestoreService = firestoreService
+    }
     
     func loadAppointments(for date: Date) async {
         isLoading = true
         
         do {
-            appointments = try await firestoreService.fetchAllAppointments(forDate: date)
+            if let branchId = branchId {
+                appointments = try await firestoreService.fetchAppointments(forBranch: branchId, date: date)
+            } else {
+                appointments = try await firestoreService.fetchAllAppointments(forDate: date)
+            }
         } catch {
             print("Error loading appointments: \(error)")
         }
@@ -402,10 +416,11 @@ class AdminAppointmentDetailViewModel: ObservableObject {
     @Published var appointment: Appointment
     @Published var isLoading = false
     
-    private let firestoreService = FirestoreService.shared
+    private let firestoreService: FirestoreServiceProtocol
     
-    init(appointment: Appointment) {
+    init(appointment: Appointment, firestoreService: FirestoreServiceProtocol = FirestoreService.shared) {
         self.appointment = appointment
+        self.firestoreService = firestoreService
     }
     
     func updateStatus(to status: AppConstants.AppointmentStatus) async {
@@ -414,7 +429,7 @@ class AdminAppointmentDetailViewModel: ObservableObject {
         isLoading = true
         
         do {
-            try await firestoreService.updateAppointmentStatus(appointmentId: appointmentId, status: status)
+            try await firestoreService.updateAppointmentStatus(appointmentId: appointmentId, status: status, cancelReason: nil)
             appointment.status = status
         } catch {
             print("Error updating status: \(error)")

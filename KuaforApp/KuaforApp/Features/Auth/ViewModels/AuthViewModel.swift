@@ -39,7 +39,7 @@ class AuthViewModel: ObservableObject {
         case email         // Email/password input
     }
     
-    private var authService: AuthService?
+    private let authService: AuthServiceProtocol
     private let appleSignInHelper = AppleSignInHelper()
     private var cancellables = Set<AnyCancellable>()
     
@@ -54,16 +54,15 @@ class AuthViewModel: ObservableObject {
         lastLoginAt: Date()
     )
     
-    init() {
+    init(authService: AuthServiceProtocol = AuthService.shared) {
+        self.authService = authService
+        
         if previewMode {
             // In preview mode, start as authenticated with mock user for testing booking
             authState = .authenticated(mockUser)
         } else {
-            // Only initialize AuthService when not in preview mode
-            authService = AuthService.shared
-            
             // Observe auth state changes using Combine
-            authService?.$authState
+            authService.authStatePublisher
                 .receive(on: DispatchQueue.main)
                 .sink { [weak self] newState in
                     print("🔄 AuthState changed: \(newState)")
@@ -72,7 +71,7 @@ class AuthViewModel: ObservableObject {
                 .store(in: &cancellables)
             
             // Initial state
-            authState = authService?.authState ?? .guest
+            authState = authService.authState
         }
     }
     
@@ -131,7 +130,7 @@ class AuthViewModel: ObservableObject {
         error = nil
         
         do {
-            try await authService?.sendVerificationCode(to: phoneNumber)
+            try await authService.sendVerificationCode(to: phoneNumber)
             loginStep = .verification
         } catch let authError as AuthError {
             error = authError.errorDescription
@@ -152,14 +151,12 @@ class AuthViewModel: ObservableObject {
         error = nil
         
         do {
-            let user = try await authService?.verifyCode(verificationCode)
-            print("✅ Login successful! User: \(user?.name ?? "Unknown")")
-            print("✅ User role: \(user?.role.rawValue ?? "unknown")")
+            let user = try await authService.verifyCode(verificationCode)
+            print("✅ Login successful! User: \(user.name)")
+            print("✅ User role: \(user.role.rawValue)")
             
             // Explicitly sync authState (should already be updated via Combine, but ensure it)
-            if let service = authService {
-                self.authState = service.authState
-            }
+            self.authState = authService.authState
             
             isShowingLoginSheet = false
             
@@ -184,7 +181,9 @@ class AuthViewModel: ObservableObject {
         
         do {
             let (credential, nonce) = try await appleSignInHelper.signIn()
-            _ = try await authService?.signInWithApple(credential: credential, nonce: nonce)
+            let user = try await authService.signInWithApple(credential: credential, nonce: nonce)
+            print("✅ Apple Sign-in successful! User: \(user.name)")
+            
             isShowingLoginSheet = false
             
             // Execute pending action
@@ -220,7 +219,7 @@ class AuthViewModel: ObservableObject {
         error = nil
         
         do {
-            _ = try await authService?.signIn(email: email, password: password)
+            try await authService.signIn(email: email, password: password)
             isShowingLoginSheet = false
             
             // Execute pending action
@@ -262,7 +261,7 @@ class AuthViewModel: ObservableObject {
         error = nil
         
         do {
-            _ = try await authService?.signUp(email: email, password: password, name: userName)
+            _ = try await authService.signUp(email: email, password: password, name: userName)
             isShowingLoginSheet = false
             
             // Execute pending action
@@ -289,7 +288,7 @@ class AuthViewModel: ObservableObject {
         error = nil
         
         do {
-            try await authService?.sendPasswordReset(to: email)
+            try await authService.sendPasswordReset(to: email)
             successMessage = "Şifre sıfırlama e-postası gönderildi"
         } catch let authError as AuthError {
             error = authError.errorDescription
@@ -308,7 +307,7 @@ class AuthViewModel: ObservableObject {
                 await NotificationService.shared.removeFCMToken()
             }
             
-            try authService?.signOut()
+            try authService.signOut()
         } catch {
             self.error = error.localizedDescription
         }
@@ -320,7 +319,7 @@ class AuthViewModel: ObservableObject {
         error = nil
         
         do {
-            try await authService?.updateUserProfile(name: name)
+            try await authService.updateUserProfile(name: name)
         } catch {
             self.error = error.localizedDescription
         }
@@ -334,7 +333,7 @@ class AuthViewModel: ObservableObject {
         error = nil
         
         do {
-            try await authService?.deleteAccount()
+            try await authService.deleteAccount()
         } catch {
             self.error = error.localizedDescription
         }

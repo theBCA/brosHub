@@ -104,6 +104,8 @@ struct BookingView: View {
                     branchSelectionStep
                 case .selectServices:
                     servicesSelectionStep
+                case .selectStaff:
+                    staffSelectionStep
                 case .selectDateTime:
                     dateTimeSelectionStep
                 case .confirmation:
@@ -151,7 +153,13 @@ struct BookingView: View {
             
             // Next button
             nextButton(enabled: viewModel.selectedBranch != nil) {
-                viewModel.currentStep = .selectServices
+                Task {
+                    if let branchId = viewModel.selectedBranch?.id {
+                        await viewModel.loadServices(for: branchId)
+                        await viewModel.loadStylists(for: branchId)
+                    }
+                    viewModel.currentStep = .selectServices
+                }
             }
         }
     }
@@ -218,6 +226,110 @@ struct BookingView: View {
                 }
                 
                 nextButton(enabled: !viewModel.selectedServices.isEmpty) {
+                    viewModel.currentStep = .selectStaff
+                }
+            }
+        }
+    }
+    
+    // MARK: - Staff Selection Step
+    private var staffSelectionStep: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("Personel Seçin (Opsiyonel)")
+                .font(.appHeadline(18))
+                .foregroundColor(.appTextPrimary)
+            
+            Text("Herhangi bir personel seçerseniz, müsait olan ilk kişi atanır")
+                .font(.appCaption())
+                .foregroundColor(.appTextSecondary)
+            
+            // "Any Staff" Option
+            SelectableCard(
+                isSelected: viewModel.selectedStylist == nil,
+                action: { viewModel.selectedStylist = nil }
+            ) {
+                HStack {
+                    ZStack {
+                        Circle()
+                            .fill(Color.appSurfaceSecondary)
+                            .frame(width: 50, height: 50)
+                        
+                        Image(systemName: "person.2.fill")
+                            .foregroundColor(.appTextTertiary)
+                    }
+                    
+                    Text("Herhangi bir personel")
+                        .font(.appBody())
+                        .fontWeight(.semibold)
+                        .foregroundColor(.appTextPrimary)
+                        .padding(.leading, 8)
+                    
+                    Spacer()
+                    
+                    if viewModel.selectedStylist == nil {
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundColor(.appGold)
+                    }
+                }
+            }
+            
+            // Stylist List
+            ForEach(viewModel.stylists) { stylist in
+                SelectableCard(
+                    isSelected: viewModel.selectedStylist?.id == stylist.id,
+                    action: { viewModel.selectedStylist = stylist }
+                ) {
+                    HStack {
+                        // Avatar
+                        if let url = stylist.profileImageURL, !url.isEmpty {
+                            AsyncImage(url: URL(string: url)) { image in
+                                image
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fill)
+                            } placeholder: {
+                                Circle().fill(Color.appSurfaceSecondary)
+                            }
+                            .frame(width: 50, height: 50)
+                            .clipShape(Circle())
+                        } else {
+                            Circle()
+                                .fill(Color.appSurfaceSecondary)
+                                .frame(width: 50, height: 50)
+                                .overlay(
+                                    Image(systemName: "person.fill")
+                                        .foregroundColor(.appTextTertiary)
+                                )
+                        }
+                        
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(stylist.name)
+                                .font(.appBody())
+                                .fontWeight(.semibold)
+                                .foregroundColor(.appTextPrimary)
+                            
+                            Text(stylist.title)
+                                .font(.appCaption())
+                                .foregroundColor(.appTextSecondary)
+                        }
+                        .padding(.leading, 8)
+                        
+                        Spacer()
+                        
+                        if viewModel.selectedStylist?.id == stylist.id {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundColor(.appGold)
+                        }
+                    }
+                }
+            }
+            
+            // Navigation
+            HStack(spacing: 16) {
+                backButton {
+                    viewModel.currentStep = .selectServices
+                }
+                
+                nextButton(enabled: true) {
                     Task {
                         await viewModel.loadAvailableSlots()
                     }
@@ -274,7 +386,7 @@ struct BookingView: View {
             // Navigation buttons
             HStack(spacing: 16) {
                 backButton {
-                    viewModel.currentStep = .selectServices
+                    viewModel.currentStep = .selectStaff
                 }
                 
                 nextButton(enabled: viewModel.selectedTimeSlot != nil) {
@@ -302,15 +414,15 @@ struct BookingView: View {
                         .font(.appCaption())
                         .foregroundColor(
                             slot.isAvailable
-                                ? (viewModel.selectedTimeSlot?.id == slot.id ? .black : .appTextPrimary)
-                                : .appTextTertiary
+                            ? (viewModel.selectedTimeSlot?.id == slot.id ? .black : .appTextPrimary)
+                            : .appTextTertiary
                         )
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
                         .background(
                             slot.isAvailable
-                                ? (viewModel.selectedTimeSlot?.id == slot.id ? Color.appGold : Color.appSurface)
-                                : Color.appSurface.opacity(0.5)
+                            ? (viewModel.selectedTimeSlot?.id == slot.id ? Color.appGold : Color.appSurface)
+                            : Color.appSurface.opacity(0.5)
                         )
                         .cornerRadius(8)
                 }
@@ -331,6 +443,12 @@ struct BookingView: View {
                 ConfirmationRow(icon: "mappin.circle.fill", title: "Şube", value: viewModel.selectedBranch?.name ?? "")
                 
                 Divider().background(Color.appTextTertiary)
+                
+                // Staff
+                if let staffName = viewModel.selectedStylist?.name {
+                    ConfirmationRow(icon: "person.fill", title: "Personel", value: staffName)
+                    Divider().background(Color.appTextTertiary)
+                }
                 
                 // Date & Time
                 ConfirmationRow(
@@ -501,308 +619,347 @@ struct BookingView: View {
                 )
         }
     }
-}
-
-// MARK: - Step Indicator
-struct StepIndicator: View {
-    let currentStep: BookingViewModel.BookingStep
     
-    var body: some View {
-        HStack(spacing: 0) {
-            ForEach(BookingViewModel.BookingStep.allCases, id: \.self) { step in
-                StepDot(
-                    number: step.number,
-                    title: step.title,
-                    isActive: step.rawValue <= currentStep.rawValue,
-                    isCurrent: step == currentStep
-                )
-                
-                if step != .confirmation {
-                    Rectangle()
-                        .fill(step.rawValue < currentStep.rawValue ? Color.appGold : Color.appTextTertiary)
-                        .frame(height: 2)
+    
+    // MARK: - Step Indicator
+    struct StepIndicator: View {
+        let currentStep: BookingViewModel.BookingStep
+        
+        var body: some View {
+            HStack(spacing: 0) {
+                ForEach(BookingViewModel.BookingStep.allCases, id: \.self) { step in
+                    StepDot(
+                        number: step.number,
+                        title: step.title,
+                        isActive: step.rawValue <= currentStep.rawValue,
+                        isCurrent: step == currentStep
+                    )
+                    
+                    if step != .confirmation {
+                        Rectangle()
+                            .fill(step.rawValue < currentStep.rawValue ? Color.appGold : Color.appTextTertiary)
+                            .frame(height: 2)
+                    }
                 }
             }
+            .padding(.bottom, 16)
         }
-        .padding(.bottom, 16)
     }
-}
-
-struct StepDot: View {
-    let number: Int
-    let title: String
-    let isActive: Bool
-    let isCurrent: Bool
     
-    var body: some View {
-        VStack(spacing: 8) {
-            ZStack {
-                Circle()
-                    .fill(isActive ? Color.appGold : Color.appSurface)
-                    .frame(width: 32, height: 32)
-                
-                if isActive && !isCurrent {
-                    Image(systemName: "checkmark")
-                        .font(.system(size: 14, weight: .bold))
-                        .foregroundColor(.black)
-                } else {
-                    Text("\(number)")
-                        .font(.appCaption())
-                        .fontWeight(.bold)
-                        .foregroundColor(isActive ? .black : .appTextTertiary)
+    struct StepDot: View {
+        let number: Int
+        let title: String
+        let isActive: Bool
+        let isCurrent: Bool
+        
+        var body: some View {
+            VStack(spacing: 8) {
+                ZStack {
+                    Circle()
+                        .fill(isActive ? Color.appGold : Color.appSurface)
+                        .frame(width: 32, height: 32)
+                    
+                    if isActive && !isCurrent {
+                        Image(systemName: "checkmark")
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundColor(.black)
+                    } else {
+                        Text("\(number)")
+                            .font(.appCaption())
+                            .fontWeight(.bold)
+                            .foregroundColor(isActive ? .black : .appTextTertiary)
+                    }
                 }
-            }
-            
-            Text(title)
-                .font(.system(size: 10))
-                .foregroundColor(isActive ? .appTextPrimary : .appTextTertiary)
-                .lineLimit(1)
-        }
-        .frame(width: 60)
-    }
-}
-
-// MARK: - Selectable Card
-struct SelectableCard<Content: View>: View {
-    let isSelected: Bool
-    let action: () -> Void
-    let content: () -> Content
-    
-    var body: some View {
-        Button(action: action) {
-            content()
-                .padding(16)
-                .background(Color.appSurface)
-                .cornerRadius(12)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(isSelected ? Color.appGold : Color.clear, lineWidth: 2)
-                )
-        }
-    }
-}
-
-// MARK: - Confirmation Row
-struct ConfirmationRow: View {
-    let icon: String
-    let title: String
-    let value: String
-    
-    var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            Image(systemName: icon)
-                .foregroundColor(.appGold)
-                .frame(width: 24)
-            
-            VStack(alignment: .leading, spacing: 4) {
+                
                 Text(title)
-                    .font(.appCaption())
-                    .foregroundColor(.appTextTertiary)
+                    .font(.system(size: 10))
+                    .foregroundColor(isActive ? .appTextPrimary : .appTextTertiary)
+                    .lineLimit(1)
+            }
+            .frame(width: 60)
+        }
+    }
+    
+    // MARK: - Selectable Card
+    struct SelectableCard<Content: View>: View {
+        let isSelected: Bool
+        let action: () -> Void
+        let content: () -> Content
+        
+        var body: some View {
+            Button(action: action) {
+                content()
+                    .padding(16)
+                    .background(Color.appSurface)
+                    .cornerRadius(12)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(isSelected ? Color.appGold : Color.clear, lineWidth: 2)
+                    )
+            }
+        }
+    }
+    
+    // MARK: - Confirmation Row
+    struct ConfirmationRow: View {
+        let icon: String
+        let title: String
+        let value: String
+        
+        var body: some View {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: icon)
+                    .foregroundColor(.appGold)
+                    .frame(width: 24)
                 
-                Text(value)
-                    .font(.appBody(14))
-                    .foregroundColor(.appTextPrimary)
-            }
-            
-            Spacer()
-        }
-    }
-}
-
-// MARK: - Booking ViewModel
-@MainActor
-class BookingViewModel: ObservableObject {
-    enum BookingStep: Int, CaseIterable {
-        case selectBranch = 0
-        case selectServices = 1
-        case selectDateTime = 2
-        case confirmation = 3
-        
-        var number: Int { rawValue + 1 }
-        
-        var title: String {
-            switch self {
-            case .selectBranch: return "Şube"
-            case .selectServices: return "Hizmet"
-            case .selectDateTime: return "Tarih"
-            case .confirmation: return "Onay"
-            }
-        }
-    }
-    
-    // Preview mode flag - set to false for production
-    private let previewMode = false
-    
-    @Published var currentStep: BookingStep = .selectBranch
-    @Published var branches: [Branch] = []
-    @Published var services: [Service] = []
-    @Published var availableSlots: [TimeSlot] = []
-    
-    @Published var selectedBranch: Branch?
-    @Published var selectedServices: Set<Service> = []
-    @Published var selectedDate: Date = Date().adding(days: 1)
-    @Published var selectedTimeSlot: TimeSlot?
-    @Published var notes: String = ""
-    
-    @Published var isLoading = false
-    @Published var isLoadingSlots = false
-    @Published var isCreating = false
-    @Published var error: String?
-    @Published var showSuccessAlert = false
-    
-    var totalDuration: Int {
-        selectedServices.reduce(0) { $0 + $1.durationMinutes }
-    }
-    
-    var totalPrice: Int {
-        selectedServices.reduce(0) { $0 + $1.priceInCents }
-    }
-    
-    func loadInitialData() async {
-        isLoading = true
-        
-        if previewMode {
-            // Load mock data for preview
-            branches = MockData.branches
-            services = MockData.services
-        } else {
-            let firestoreService = FirestoreService.shared
-            async let branchesTask = firestoreService.fetchBranches()
-            async let servicesTask = firestoreService.fetchServices()
-            
-            do {
-                branches = try await branchesTask
-                services = try await servicesTask
-            } catch {
-                self.error = error.localizedDescription
-            }
-        }
-        
-        isLoading = false
-    }
-    
-    func loadAvailableSlots() async {
-        guard selectedBranch != nil else { return }
-        
-        isLoadingSlots = true
-        selectedTimeSlot = nil
-        
-        if previewMode {
-            // Generate mock time slots
-            availableSlots = MockData.generateTimeSlots(for: selectedDate)
-        } else {
-            guard let branchId = selectedBranch?.id else {
-                isLoadingSlots = false
-                return
-            }
-            
-            do {
-                availableSlots = try await FirestoreService.shared.fetchAvailableTimeSlots(
-                    branchId: branchId,
-                    date: selectedDate,
-                    duration: totalDuration
-                )
-            } catch {
-                self.error = error.localizedDescription
-            }
-        }
-        
-        isLoadingSlots = false
-    }
-    
-    func createAppointment(user: User) async {
-        guard let branch = selectedBranch,
-              let timeSlot = selectedTimeSlot else {
-            error = "Eksik bilgi"
-            return
-        }
-        
-        isCreating = true
-        
-        if previewMode {
-            // Simulate network delay
-            try? await Task.sleep(nanoseconds: 1_000_000_000)
-            showSuccessAlert = true
-        } else {
-            guard let branchId = branch.id,
-                  let userId = user.id else {
-                error = "Eksik bilgi"
-                isCreating = false
-                return
-            }
-            
-            let appointment = Appointment(
-                customerId: userId,
-                customerName: user.displayName,
-                customerPhone: user.phone,
-                branchId: branchId,
-                branchName: branch.name,
-                serviceIds: selectedServices.compactMap { $0.id },
-                serviceNames: selectedServices.map { $0.name },
-                dateTime: timeSlot.time,
-                endTime: timeSlot.time.adding(minutes: totalDuration),
-                totalDurationMinutes: totalDuration,
-                totalPriceInCents: totalPrice,
-                status: .pending,
-                notes: notes.isEmpty ? nil : notes
-            )
-            
-            do {
-                _ = try await FirestoreService.shared.createAppointment(appointment)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .font(.appCaption())
+                        .foregroundColor(.appTextTertiary)
+                    
+                    Text(value)
+                        .font(.appBody(14))
+                        .foregroundColor(.appTextPrimary)
+                }
                 
-                // Schedule local reminders
-                await NotificationService.shared.scheduleAppointmentReminder(appointment: appointment)
-                
-                showSuccessAlert = true
-            } catch {
-                self.error = error.localizedDescription
+                Spacer()
             }
         }
-        
-        isCreating = false
     }
-}
-
-// MARK: - Mock Data for Preview
-struct MockData {
-    static let branches: [Branch] = Branch.mockList
     
-    static let services: [Service] = [
-        Service(id: "1", name: "Erkek Saç Kesimi", category: .haircut, durationMinutes: 30, priceInCents: 25000, isActive: true, sortOrder: 1),
-        Service(id: "2", name: "Sakal Kesimi", category: .beard, durationMinutes: 20, priceInCents: 15000, isActive: true, sortOrder: 2),
-        Service(id: "3", name: "Saç + Sakal", category: .haircut, durationMinutes: 45, priceInCents: 35000, isActive: true, sortOrder: 3),
-        Service(id: "4", name: "Saç Şekillendirme", category: .styling, durationMinutes: 15, priceInCents: 10000, isActive: true, sortOrder: 4),
-        Service(id: "5", name: "Saç Boyama", category: .coloring, durationMinutes: 60, priceInCents: 50000, isActive: true, sortOrder: 5),
-        Service(id: "6", name: "Keratin Bakım", category: .treatment, durationMinutes: 90, priceInCents: 80000, isActive: true, sortOrder: 6),
-        Service(id: "7", name: "Diğer Hizmetler", category: .other, durationMinutes: 25, priceInCents: 18000, isActive: true, sortOrder: 7)
-    ]
-    
-    static func generateTimeSlots(for date: Date) -> [TimeSlot] {
-        var slots: [TimeSlot] = []
-        let calendar = Calendar.current
-        let baseDate = calendar.startOfDay(for: date)
-        
-        // Generate slots from 09:00 to 20:00
-        for hour in 9..<20 {
-            for minute in [0, 30] {
-                if let slotTime = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: baseDate) {
-                    // Randomly mark some as unavailable
-                    let isAvailable = [true, true, true, false].randomElement() ?? true
-                    let isPast = slotTime < Date()
-                    slots.append(TimeSlot(time: slotTime, isAvailable: isAvailable && !isPast))
+    // MARK: - Booking ViewModel
+    @MainActor
+    class BookingViewModel: ObservableObject {
+        enum BookingStep: Int, CaseIterable {
+            case selectBranch = 0
+            case selectServices = 1
+            case selectStaff = 2
+            case selectDateTime = 3
+            case confirmation = 4
+            
+            var number: Int { rawValue + 1 }
+            
+            var title: String {
+                switch self {
+                case .selectBranch: return "Şube"
+                case .selectServices: return "Hizmet"
+                case .selectStaff: return "Personel"
+                case .selectDateTime: return "Tarih"
+                case .confirmation: return "Onay"
                 }
             }
         }
         
-        return slots
+        // Preview mode flag - set to false for production
+        private let previewMode = false
+        
+        @Published var currentStep: BookingStep = .selectBranch
+        @Published var branches: [Branch] = []
+        @Published var services: [Service] = []
+        @Published var stylists: [Stylist] = []
+        @Published var availableSlots: [TimeSlot] = []
+        
+        @Published var selectedBranch: Branch?
+        @Published var selectedServices: Set<Service> = []
+        @Published var selectedStylist: Stylist?
+        @Published var selectedDate: Date = Date().adding(days: 1)
+        @Published var selectedTimeSlot: TimeSlot?
+        @Published var notes: String = ""
+        
+        @Published var isLoading = false
+        @Published var isLoadingSlots = false
+        @Published var isCreating = false
+        @Published var error: String?
+        @Published var showSuccessAlert = false
+        
+        private let firestoreService: FirestoreServiceProtocol
+        
+        init(firestoreService: FirestoreServiceProtocol = FirestoreService.shared) {
+            self.firestoreService = firestoreService
+        }
+        
+        var totalDuration: Int {
+            selectedServices.reduce(0) { $0 + $1.durationMinutes }
+        }
+        
+        var totalPrice: Int {
+            selectedServices.reduce(0) { $0 + $1.priceInCents }
+        }
+        
+        func loadInitialData() async {
+            isLoading = true
+            
+            if previewMode {
+                // Load mock data for preview
+                branches = MockData.branches
+                services = MockData.services
+            } else {
+                async let branchesTask = firestoreService.fetchBranches()
+                // We load services after branch selection now, but load generic ones initially or empty
+                // For now, let's keep loading generic services to avoid issues,
+                // but we will reload when branch is selected.
+                async let servicesTask = firestoreService.fetchServices()
+                
+                do {
+                    branches = try await branchesTask
+                    services = try await servicesTask
+                } catch {
+                    self.error = error.localizedDescription
+                }
+            }
+            
+            isLoading = false
+        }
+        
+        func loadAvailableSlots() async {
+            guard selectedBranch != nil else { return }
+            
+            isLoadingSlots = true
+            selectedTimeSlot = nil
+            
+            if previewMode {
+                // Generate mock time slots
+                availableSlots = MockData.generateTimeSlots(for: selectedDate)
+            } else {
+                guard let branchId = selectedBranch?.id else {
+                    isLoadingSlots = false
+                    return
+                }
+                
+                do {
+                    availableSlots = try await firestoreService.fetchAvailableTimeSlots(
+                        branchId: branchId,
+                        staffId: selectedStylist?.id, // Pass selected staff ID
+                        date: selectedDate,
+                        duration: totalDuration
+                    )
+                } catch {
+                    self.error = error.localizedDescription
+                }
+            }
+            
+            isLoadingSlots = false
+        }
+        
+        func createAppointment(user: User) async {
+            guard let branch = selectedBranch,
+                  let timeSlot = selectedTimeSlot else {
+                error = "Eksik bilgi"
+                return
+            }
+            
+            isCreating = true
+            
+            if previewMode {
+                // Simulate network delay
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                showSuccessAlert = true
+            } else {
+                guard let branchId = branch.id,
+                      let userId = user.id else {
+                    error = "Eksik bilgi"
+                    isCreating = false
+                    return
+                }
+                
+                let appointment = Appointment(
+                    customerId: userId,
+                    customerName: user.displayName,
+                    customerPhone: user.phone,
+                    branchId: branchId,
+                    branchName: branch.name,
+                    staffId: selectedStylist?.id,
+                    staffName: selectedStylist?.name,
+                    serviceIds: selectedServices.compactMap { $0.id },
+                    serviceNames: selectedServices.map { $0.name },
+                    dateTime: timeSlot.time,
+                    endTime: timeSlot.time.adding(minutes: totalDuration),
+                    totalDurationMinutes: totalDuration,
+                    totalPriceInCents: totalPrice,
+                    status: .pending,
+                    notes: notes.isEmpty ? nil : notes
+                )
+                
+                do {
+                    _ = try await firestoreService.createAppointment(appointment)
+                    
+                    // Schedule local reminders
+                    await NotificationService.shared.scheduleAppointmentReminder(appointment: appointment)
+                    
+                    showSuccessAlert = true
+                } catch {
+                    self.error = error.localizedDescription
+                }
+            }
+            
+            isCreating = false
+        }
+        
+        func loadServices(for branchId: String) async {
+            guard !previewMode else { return }
+            isLoading = true
+            do {
+                services = try await FirestoreService.shared.fetchServices(forBranch: branchId)
+            } catch {
+                print("Error loading services for branch: \(error)")
+            }
+            isLoading = false
+        }
+        
+        func loadStylists(for branchId: String) async {
+            guard !previewMode else { return }
+            isLoading = true
+            do {
+                stylists = try await FirestoreService.shared.fetchStylists(forBranch: branchId)
+            } catch {
+                print("Error loading stylists: \(error)")
+            }
+            isLoading = false
+        }
     }
-}
-
-// MARK: - Preview
-#Preview {
-    NavigationStack {
-        BookingView()
-            .environmentObject(AuthViewModel())
+    
+    // MARK: - Mock Data for Preview
+    struct MockData {
+        static let branches: [Branch] = Branch.mockList
+        
+        static let services: [Service] = [
+            Service(id: "1", name: "Erkek Saç Kesimi", category: .haircut, durationMinutes: 30, priceInCents: 25000, isActive: true, sortOrder: 1),
+            Service(id: "2", name: "Sakal Kesimi", category: .beard, durationMinutes: 20, priceInCents: 15000, isActive: true, sortOrder: 2),
+            Service(id: "3", name: "Saç + Sakal", category: .haircut, durationMinutes: 45, priceInCents: 35000, isActive: true, sortOrder: 3),
+            Service(id: "4", name: "Saç Şekillendirme", category: .styling, durationMinutes: 15, priceInCents: 10000, isActive: true, sortOrder: 4),
+            Service(id: "5", name: "Saç Boyama", category: .coloring, durationMinutes: 60, priceInCents: 50000, isActive: true, sortOrder: 5),
+            Service(id: "6", name: "Keratin Bakım", category: .treatment, durationMinutes: 90, priceInCents: 80000, isActive: true, sortOrder: 6),
+            Service(id: "7", name: "Diğer Hizmetler", category: .other, durationMinutes: 25, priceInCents: 18000, isActive: true, sortOrder: 7)
+        ]
+        
+        static func generateTimeSlots(for date: Date) -> [TimeSlot] {
+            var slots: [TimeSlot] = []
+            let calendar = Calendar.current
+            let baseDate = calendar.startOfDay(for: date)
+            
+            // Generate slots from 09:00 to 20:00
+            for hour in 9..<20 {
+                for minute in [0, 30] {
+                    if let slotTime = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: baseDate) {
+                        // Randomly mark some as unavailable
+                        let isAvailable = [true, true, true, false].randomElement() ?? true
+                        let isPast = slotTime < Date()
+                        slots.append(TimeSlot(time: slotTime, isAvailable: isAvailable && !isPast))
+                    }
+                }
+            }
+            
+            return slots
+        }
     }
+    
+    // MARK: - Preview
+    #Preview {
+        NavigationStack {
+            BookingView()
+                .environmentObject(AuthViewModel())
+        }
+    }
+    
 }
 
